@@ -65,7 +65,7 @@ export function DealCard({ deal, now }: { deal: DealData; now: number }) {
           <div className="aspect-video w-full bg-[linear-gradient(135deg,var(--site-accent),color-mix(in_oklab,var(--site-accent)_45%,black))]" />
         )}
         {deal.badge && (
-          <span className="absolute top-3 left-3 rounded-md bg-(--site-accent) px-2.5 py-1 font-mono text-[11px] font-semibold text-white shadow-sm">
+          <span className="absolute top-3 left-3 rounded-md bg-(--site-accent-fill) px-2.5 py-1 font-mono text-[11px] font-semibold text-white shadow-sm">
             {deal.badge}
           </span>
         )}

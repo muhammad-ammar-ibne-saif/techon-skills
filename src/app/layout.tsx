@@ -7,7 +7,8 @@ import { TopLoaderWrapper } from "@/lib/ui/useable-components/top-loader-wrapper
 import { Toaster } from 'react-hot-toast';
 import { ReactNode } from "react";
 import { ServiceWorkerRegistrar } from "@/lib/ui/useable-components/push-notifications";
-import { SITE } from "@/lib/seo/site";
+import { SITE } from "@/lib/seo/site"
+import { StatusBanner } from "@/lib/ui/useable-components/status-banner";
 
 
 const geistSans = Geist({
@@ -86,6 +87,10 @@ export default function RootLayout({
       >
         <TopLoaderWrapper />
         <Providers>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <StatusBanner />
           <Toaster position="bottom-right" />
           <ServiceWorkerRegistrar />
           {children}

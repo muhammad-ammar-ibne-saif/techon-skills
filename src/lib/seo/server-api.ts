@@ -202,6 +202,44 @@ export async function getSeoNews(id: string): Promise<SeoNews | null> {
   return data?.getNewsPost ?? null
 }
 
+export type SeoStory = {
+  id: string
+  fullName: string
+  role: string
+  company: string
+  courseTitle: string | null
+  courseSlug: string | null
+  quote: string
+  photoUrl: string
+  linkedinUrl: string
+}
+
+const STORY_FIELDS = `id fullName role company courseTitle courseSlug quote photoUrl linkedinUrl`
+
+export async function getSeoStories(courseSlug?: string): Promise<SeoStory[]> {
+  const data = await serverGql<{ successStories: SeoStory[] }>(
+    `query SeoStories($courseSlug: String) { successStories(courseSlug: $courseSlug) { ${STORY_FIELDS} } }`,
+    { courseSlug: courseSlug ?? null },
+    300
+  )
+  return data?.successStories ?? []
+}
+
+export type SeoCourseReviews = {
+  average: number | null
+  count: number
+  reviews: { id: string; rating: number; comment: string; displayName: string; updatedAt: string }[]
+}
+
+export async function getSeoCourseReviews(slug: string): Promise<SeoCourseReviews> {
+  const data = await serverGql<{ courseReviews: SeoCourseReviews }>(
+    `query SeoCourseReviews($slug: String!) { courseReviews(slug: $slug) { average count reviews { id rating comment displayName updatedAt } } }`,
+    { slug },
+    300
+  )
+  return data?.courseReviews ?? { average: null, count: 0, reviews: [] }
+}
+
 export async function getSeoArticle(slug: string): Promise<SeoArticle | null> {
   const data = await serverGql<{ getArticleBySlug: SeoArticle | null }>(
     `query SeoArticle($slug: String!) { getArticleBySlug(slug: $slug) { slug title excerpt coverImage authorName publishedAt updatedAt metaTitle metaDescription } }`,

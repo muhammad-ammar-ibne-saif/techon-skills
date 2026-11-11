@@ -33,6 +33,7 @@ export type UserRole = "STUDENT" | "INSTRUCTOR" | "ADMIN" | "SUPER_ADMIN"
 export type UserStatus = "ACTIVE" | "INACTIVE"
 
 export interface GraphQLUser {
+  twoFactorEnabled?: boolean
   id: string
   email: string
   fullName?: string | null

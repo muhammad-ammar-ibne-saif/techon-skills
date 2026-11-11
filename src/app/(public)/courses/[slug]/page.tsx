@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 
 import { JsonLd, breadcrumbLd, courseDescription, courseFaqs, courseLd, coursePath, faqLd } from "@/lib/seo/json-ld"
 import { pageMetadata } from "@/lib/seo/metadata"
-import { getSeoCourse } from "@/lib/seo/server-api"
+import { getSeoCourse, getSeoCourseReviews, getSeoStories } from "@/lib/seo/server-api"
+import { CourseSocialProof } from "@/lib/ui/screens/public/success-stories"
 import { snippet } from "@/lib/seo/site"
 import { PublicCourseDetailScreen } from "@/lib/ui/screens/public/courses/detail"
 
@@ -25,13 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CourseDetailPage({ params }: Props) {
   const { slug } = await params
-  const c = await getSeoCourse(slug)
+  const [c, reviews, stories] = await Promise.all([getSeoCourse(slug), getSeoCourseReviews(slug), getSeoStories(slug)])
   return (
     <>
       {c && (
         <JsonLd
           data={[
-            courseLd(c),
+            courseLd(c, reviews),
             faqLd(courseFaqs(c)),
             breadcrumbLd([
               { name: "Courses", path: "/courses" },
@@ -41,6 +42,7 @@ export default async function CourseDetailPage({ params }: Props) {
         />
       )}
       <PublicCourseDetailScreen slug={slug} />
+      <CourseSocialProof reviews={reviews} stories={stories} />
     </>
   )
 }

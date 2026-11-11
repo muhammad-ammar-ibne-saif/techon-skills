@@ -141,7 +141,7 @@ export const StudentAnnouncementsScreen = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <Button
+                      <Button aria-label={isBookmarked ? "Remove bookmark" : "Bookmark announcement"}
                         type="button"
                         variant="ghost"
                         size="icon"
@@ -151,7 +151,7 @@ export const StudentAnnouncementsScreen = () => {
                       >
                         <BookmarkIcon className={cn("size-4", isBookmarked && "fill-current")} />
                       </Button>
-                      <Button
+                      <Button aria-label={isExpanded ? "Collapse announcement" : "Expand announcement"}
                         type="button"
                         variant="ghost"
                         size="icon"

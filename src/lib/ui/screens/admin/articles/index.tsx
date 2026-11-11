@@ -282,15 +282,15 @@ export const AdminArticlesScreen = () => {
                       <td className="p-4 text-muted-foreground text-xs">{formatDate(a.createdAt)}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="icon" asChild>
+                          <Button aria-label="View article" variant="ghost" size="icon" asChild>
                             <Link href={`/articles/${a.slug}`} target="_blank" rel="noopener">
                               <EyeIcon className="size-4" />
                             </Link>
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => openEdit(a)}>
+                          <Button aria-label="Edit article" variant="ghost" size="icon" onClick={() => openEdit(a)}>
                             <PencilIcon className="size-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(a.id)} disabled={deleting}>
+                          <Button aria-label="Delete article" variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(a.id)} disabled={deleting}>
                             <Trash2Icon className="size-4" />
                           </Button>
                         </div>

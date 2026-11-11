@@ -1,5 +1,5 @@
 import { SITE, absoluteUrl, snippet } from "./site"
-import type { SeoArticle, SeoCompany, SeoCourse, SeoJob, SeoNews, SeoPortfolio } from "./server-api"
+import type { SeoArticle, SeoCompany, SeoCourse, SeoCourseReviews, SeoJob, SeoNews, SeoPortfolio, SeoStory } from "./server-api"
 
 type Thing = Record<string, unknown>
 
@@ -93,7 +93,7 @@ export function courseDescription(c: SeoCourse) {
 }
 
 /** A course with its price, length and how it's taught. */
-export function courseLd(c: SeoCourse): Thing {
+export function courseLd(c: SeoCourse, reviews?: SeoCourseReviews): Thing {
   const url = absoluteUrl(coursePath(c.slug))
   const months = c.courseDurationInMonths
   return {
@@ -108,6 +108,19 @@ export function courseLd(c: SeoCourse): Thing {
     teaches: c.technologies.map((t) => t.label).filter(Boolean),
     timeRequired: `P${months}M`,
     educationalCredentialAwarded: "Verifiable certificate of completion",
+    // Only ratings that visitors can also read on the page.
+    ...(reviews?.count && reviews.average != null
+      ? {
+          aggregateRating: { "@type": "AggregateRating", ratingValue: reviews.average, reviewCount: reviews.count, bestRating: 5, worstRating: 1 },
+          review: reviews.reviews.map((r) => ({
+            "@type": "Review",
+            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+            author: { "@type": "Person", name: r.displayName },
+            reviewBody: r.comment,
+            datePublished: r.updatedAt,
+          })),
+        }
+      : {}),
     offers: {
       "@type": "Offer",
       category: c.isFree ? "Free" : "Paid",
@@ -250,6 +263,22 @@ export function profileLd(p: SeoPortfolio): Thing {
       ...(sameAs.length ? { sameAs } : {}),
       alumniOf: orgRef,
     },
+  }
+}
+
+export function storiesLd(stories: SeoStory[]): Thing {
+  return {
+    "@type": "ItemList",
+    name: `${SITE.name} success stories`,
+    itemListElement: stories.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Quotation",
+        text: s.quote,
+        creator: { "@type": "Person", name: s.fullName, jobTitle: s.role, ...(s.company ? { worksFor: { "@type": "Organization", name: s.company } } : {}) },
+      },
+    })),
   }
 }
 

@@ -70,6 +70,36 @@ class ApiService {
         return handleApiResponse<T>(response);
     }
 
+    verifyTwoFactor = async <T>(challenge: string, code: string): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_VERIFY, isGraphQL: false, options: { method: FetchMethod.POST, body: JSON.stringify({ challenge, code }), headers: { "Content-Type": "application/json" } } });
+        return handleApiResponse<T>(response);
+    }
+
+    twoFactorStatus = async <T>(): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_STATUS, isGraphQL: false, options: { method: FetchMethod.GET } });
+        return handleApiResponse<T>(response);
+    }
+
+    startTwoFactorSetup = async <T>(password: string): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_SETUP, isGraphQL: false, options: { method: FetchMethod.POST, body: JSON.stringify({ password }), headers: { "Content-Type": "application/json" } } });
+        return handleApiResponse<T>(response);
+    }
+
+    enableTwoFactor = async <T>(code: string): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_ENABLE, isGraphQL: false, options: { method: FetchMethod.POST, body: JSON.stringify({ code }), headers: { "Content-Type": "application/json" } } });
+        return handleApiResponse<T>(response);
+    }
+
+    disableTwoFactor = async <T>(code: string): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_DISABLE, isGraphQL: false, options: { method: FetchMethod.POST, body: JSON.stringify({ code }), headers: { "Content-Type": "application/json" } } });
+        return handleApiResponse<T>(response);
+    }
+
+    resetTwoFactor = async <T>(user_id: string): Promise<ApiResponse<T>> => {
+        const response = await fetchURL({ path: `${CONFIG.BACKEND_PATHS.AUTH.TWO_FACTOR_RESET}?user_id=${user_id}`, isGraphQL: false, options: { method: FetchMethod.POST,  } });
+        return handleApiResponse<T>(response);
+    }
+
     logout = async (): Promise<ApiResponse<null>> => {
         const path = CONFIG.BACKEND_PATHS.AUTH.LOGOUT;
         const response = await fetchURL({ path, isGraphQL: false, options: { method: FetchMethod.POST } });

@@ -247,7 +247,7 @@ export function LearningPathScreen() {
             <span className="text-muted-foreground">{percent}%</span>
           </div>
           <div className="bg-muted mt-1 h-2 overflow-hidden rounded-full">
-            <div className="h-full rounded-full bg-(--site-accent)" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-(--site-accent-fill)" style={{ width: `${percent}%` }} />
           </div>
         </div>
         {lp.nextSkill ? (

@@ -13,6 +13,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: MetadataR
   { path: "/jobs", priority: 0.8, changeFrequency: "daily" },
   { path: "/hire", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/success-stories", priority: 0.7, changeFrequency: "weekly" },
   { path: "/faqs", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/articles", priority: 0.7, changeFrequency: "weekly" },

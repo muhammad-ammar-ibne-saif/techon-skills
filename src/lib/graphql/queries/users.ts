@@ -4,6 +4,7 @@ export const GET_USERS = gql`
     query GetUsers($includeDeleted: Boolean) {
         getUsers(includeDeleted: $includeDeleted) {
             id
+            twoFactorEnabled
             email
             fullName
             phoneNumber

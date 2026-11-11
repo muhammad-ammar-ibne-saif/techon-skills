@@ -341,7 +341,7 @@ export const AdminCertificatesScreen = () => {
                         <Button variant="outline" size="sm" onClick={() => startEdit(t)}>
                           Edit
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => deleteTemplate({ variables: { id: t.id } })}>
+                        <Button aria-label="Delete template" variant="ghost" size="sm" onClick={() => deleteTemplate({ variables: { id: t.id } })}>
                           <Trash2Icon className="size-4 text-destructive" />
                         </Button>
                       </div>
@@ -497,7 +497,7 @@ export const AdminCertificatesScreen = () => {
                                     Publish
                                   </Button>
                                 )}
-                                <Button variant="ghost" size="sm" onClick={() => deleteCertificate({ variables: { id: c.id } })}>
+                                <Button aria-label="Delete certificate" variant="ghost" size="sm" onClick={() => deleteCertificate({ variables: { id: c.id } })}>
                                   <Trash2Icon className="size-4 text-destructive" />
                                 </Button>
                               </div>

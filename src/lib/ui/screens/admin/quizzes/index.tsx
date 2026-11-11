@@ -423,7 +423,7 @@ export const AdminQuizzesScreen = () => {
                                   Publish
                                 </Button>
                               )}
-                              <Button
+                              <Button aria-label="Delete quiz"
                                 type="button"
                                 variant="outline"
                                 size="sm"

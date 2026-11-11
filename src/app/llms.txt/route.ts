@@ -48,6 +48,7 @@ ${courseLines.join("\n")}
 - [Jobs](${absoluteUrl("/jobs")}): open tech jobs and internships in Pakistan
 - [Hire our students](${absoluteUrl("/hire")}): for employers
 - [Articles](${absoluteUrl("/articles")}): guides on learning to code and tech careers
+- [Success stories](${absoluteUrl("/success-stories")}): graduates on the work they found
 - [About](${absoluteUrl("/about")})
 - [FAQs](${absoluteUrl("/faqs")})
 - [Contact](${absoluteUrl("/contact")})

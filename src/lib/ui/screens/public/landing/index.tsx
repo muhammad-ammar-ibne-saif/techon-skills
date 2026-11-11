@@ -200,7 +200,7 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
           <div className="build-type build-type-2 bg-muted-foreground/25 mt-2 h-1 w-24 rounded-full" />
           <div className="build-type build-type-3 bg-muted-foreground/25 mt-1.5 h-1 w-20 rounded-full" />
           <div className="relative mt-3 w-fit">
-            <div className="build-press h-5 w-24 rounded bg-(--site-accent)" />
+            <div className="build-press h-5 w-24 rounded bg-(--site-accent-fill)" />
             <svg viewBox="0 0 12 16" className="build-cursor text-foreground absolute top-2.5 left-16 hidden size-3.5">
               <path d="M1 1 L1 13 L4.2 10 L6.4 15 L8.4 14.1 L6.2 9.2 L10.5 9.2 Z" fill="currentColor" stroke="white" strokeWidth="1" />
             </svg>
@@ -220,11 +220,11 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
               <span key={i} className="bg-muted-foreground size-1 rounded-full" />
             ))}
           </div>
-          <div className="build-msg-2 w-fit rounded-md bg-(--site-accent) px-2 py-1 text-[9px] text-white [grid-area:1/1]">
+          <div className="build-msg-2 w-fit rounded-md bg-(--site-accent-fill) px-2 py-1 text-[9px] text-white [grid-area:1/1]">
             Done. 3 key points found.
           </div>
         </div>
-        <div className="text-muted-foreground text-center font-mono text-[8px]">agent · retrieval · tools</div>
+        <div className="text-foreground text-center font-mono text-[8px]">agent · retrieval · tools</div>
       </div>
     )
   if (kind === "chart")
@@ -233,7 +233,7 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
         {[40, 55, 45, 95, 60].map((h, i) => (
           <div
             key={i}
-            className={cn("build-bar w-5 rounded-sm", i === 3 ? "bg-(--site-accent)" : "bg-muted-foreground/20")}
+            className={cn("build-bar w-5 rounded-sm", i === 3 ? "bg-(--site-accent-fill)" : "bg-muted-foreground/20")}
             style={{ height: `${h}%`, animationDelay: `${-i * 0.45}s` }}
           />
         ))}
@@ -362,7 +362,7 @@ export function StepLoop({ steps }: { steps: { t: string; d: string }[] }) {
             <span
               className={cn(
                 "relative flex size-6 items-center justify-center rounded-full border font-mono text-[10px]",
-                last ? "border-(--site-accent) bg-(--site-accent) text-white" : "border-foreground bg-background"
+                last ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "border-foreground bg-background"
               )}
             >
               {i + 1}

@@ -4,6 +4,7 @@ import { SettingsIcon } from "lucide-react"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/lib/ui/useable-components/card"
 import { ChangePasswordCard } from "@/lib/ui/useable-components/change-password-card"
+import { TwoFactorCard } from "@/lib/ui/useable-components/two-factor"
 
 export const AdminSettingsScreen = () => {
   return (
@@ -18,6 +19,10 @@ export const AdminSettingsScreen = () => {
 
       <div className="mb-6 max-w-xl">
         <ChangePasswordCard />
+      </div>
+
+      <div className="mb-6">
+        <TwoFactorCard />
       </div>
 
       <Card className="bg-background/70 backdrop-blur rounded-3xl max-w-xl">

@@ -39,7 +39,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
   if (!editor) return null
   return (
     <div className="flex flex-wrap items-center gap-0.5 border-b bg-muted-surface/30 p-1 rounded-t-xl">
-      <Button
+      <Button aria-label="Bold"
         type="button"
         variant="ghost"
         size="icon"
@@ -49,7 +49,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <BoldIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Italic"
         type="button"
         variant="ghost"
         size="icon"
@@ -59,7 +59,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <ItalicIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Underline"
         type="button"
         variant="ghost"
         size="icon"
@@ -69,7 +69,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <UnderlineIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Code"
         type="button"
         variant="ghost"
         size="icon"
@@ -79,7 +79,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <CodeIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Link"
         type="button"
         variant="ghost"
         size="icon"
@@ -91,7 +91,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <LinkIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Heading 1"
         type="button"
         variant="ghost"
         size="icon"
@@ -100,7 +100,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <Heading1Icon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Heading 2"
         type="button"
         variant="ghost"
         size="icon"
@@ -109,7 +109,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <Heading2Icon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Heading 3"
         type="button"
         variant="ghost"
         size="icon"
@@ -118,7 +118,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <Heading3Icon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Bulleted list"
         type="button"
         variant="ghost"
         size="icon"
@@ -127,7 +127,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <ListIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Numbered list"
         type="button"
         variant="ghost"
         size="icon"
@@ -136,7 +136,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <ListOrderedIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Quote"
         type="button"
         variant="ghost"
         size="icon"
@@ -146,7 +146,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
         <QuoteIcon className="size-4" />
       </Button>
       <span className="w-px h-5 bg-border mx-0.5" />
-      <Button
+      <Button aria-label="Undo"
         type="button"
         variant="ghost"
         size="icon"
@@ -156,7 +156,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
       >
         <UndoIcon className="size-4" />
       </Button>
-      <Button
+      <Button aria-label="Redo"
         type="button"
         variant="ghost"
         size="icon"

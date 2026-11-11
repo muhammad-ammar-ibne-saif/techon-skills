@@ -186,6 +186,7 @@ export function CourseMultiSelect({
 
       {required && (
         <input
+          aria-hidden="true"
           tabIndex={-1}
           required={value.length === 0}
           className="absolute opacity-0 pointer-events-none h-0 w-0"

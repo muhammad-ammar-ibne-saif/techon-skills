@@ -1,7 +1,16 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 /*  ---break---  */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark {
+  &:is(.dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:is(:root:not(.light) *) {
+      @slot;
+    }
+  }
+}
 
 ::selection {
   background: var(--brand-secondary);
@@ -26,11 +35,12 @@ button:disabled,
 
   /* ─── Brand Colors ─────────────────────────────────────────── */
   --brand-primary:    #071a2b;
-  --brand-secondary:  #1b77b6;
+  --brand-secondary:  #1a72ae;
   --brand-accent:     #ff8a3d;
   --brand-highlight:  #0ea5e9;
   /* Public site accent (home, courses, articles...). */
   --site-accent:      #4b48f2;
+  --site-accent-fill: #4b48f2;
 
   /* ─── Light Palette ────────────────────────────────────────── */
   /* Backgrounds: white → off-white → very-light-blue tiers       */
@@ -44,7 +54,7 @@ button:disabled,
   /* Text: all dark values on light backgrounds                    */
   --text-primary-light:    #0d1b2a;   /* near-black, high contrast  */
   --text-secondary-light:  #3a5068;   /* medium-dark blue-grey      */
-  --text-muted-light:      #607d96;   /* readable muted, not black  */
+  --text-muted-light:      #4f6a82;   /* readable muted, not black  */
   --text-link-light:       #1565c0;   /* accessible blue link       */
   --text-link-hover-light: #0d47a1;   /* darker on hover            */
 
@@ -284,6 +294,7 @@ button:disabled,
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
+    --site-accent: #7b78ff;
 
     --background:            var(--background-dark);
     --background-surface:    var(--background-surface-dark);
@@ -508,6 +519,38 @@ body {
   .site-marquee { overflow-x: auto; mask-image: none; }
   .site-marquee-track { animation: none; }
   .site-marquee-copy { display: none; }
+}
+
+/* Keyboard users: a visible focus ring everywhere, and a way past the header. */
+:focus-visible {
+  outline: 2px solid #3b3bf5;
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #9f9ffa;
+}
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: #0e1116;
+  color: #fff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes site-reveal {

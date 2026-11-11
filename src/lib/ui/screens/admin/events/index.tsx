@@ -429,10 +429,10 @@ export const AdminEventsScreen = () => {
                             <Button variant="ghost" size="icon" title="View registrations" onClick={() => openDetail(ev)}>
                               <EyeIcon className="size-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" onClick={() => openEdit(ev)}>
+                            <Button aria-label="Edit event" variant="ghost" size="icon" onClick={() => openEdit(ev)}>
                               <PencilIcon className="size-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(ev.id)} disabled={deleting}>
+                            <Button aria-label="Delete event" variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(ev.id)} disabled={deleting}>
                               <Trash2Icon className="size-4" />
                             </Button>
                           </div>

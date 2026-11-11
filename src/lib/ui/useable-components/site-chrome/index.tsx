@@ -59,7 +59,7 @@ export function SiteHeader() {
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
-                "relative py-1 font-mono text-xs transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-(--site-accent) after:transition-transform after:duration-300",
+                "relative py-1 font-mono text-xs transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-(--site-accent-fill) after:transition-transform after:duration-300",
                 isActive(l.href)
                   ? "text-foreground after:scale-x-100"
                   : "text-muted-foreground hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
@@ -138,6 +138,7 @@ export function SiteFooter() {
       links: [
         { label: "Method", href: "/#method" },
         { label: "Projects", href: "/#build" },
+        { label: "Success stories", href: "/success-stories" },
         { label: "Articles", href: ROUTES.ARTICLES },
         { label: "News", href: ROUTES.NEWS },
         { label: "Dashboard", href: CONFIG.ROUTES.STUDENT.DASHBOARD },

@@ -341,7 +341,7 @@ export const AdminCoursesScreen = () => {
                         <Button variant="ghost" size="icon" onClick={() => openEdit(c.id)} title="Edit course">
                           <PencilIcon className="size-4" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(c.id)} disabled={deleting}>
+                        <Button aria-label="Delete course" variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(c.id)} disabled={deleting}>
                           <Trash2Icon className="size-4" />
                         </Button>
                       </td>

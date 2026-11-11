@@ -9,6 +9,7 @@ import { ApiResponse, IUserProfileInfo } from "@/utils/interfaces"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import toast from "react-hot-toast"
+import { TwoFactorPrompt, type TwoFactorSession } from "@/lib/ui/useable-components/two-factor"
 
 export const VerifyMagicLinkScreen = () => {
     const router = useRouter()
@@ -19,6 +20,15 @@ export const VerifyMagicLinkScreen = () => {
     const startedRef = useRef(false)
 
     const [verifyingStatus, setVerifyingStatus] = useState<MagicLinkStatus>(MagicLinkStatus.IDLE)
+    const [challenge, setChallenge] = useState<string | null>(null)
+
+    const finishSignIn = useCallback((session?: TwoFactorSession) => {
+        saveSession(session?.accessToken, session?.user)
+        setVerifyingStatus(MagicLinkStatus.VERIFIED)
+        const home = getPostLoginHomePath(session?.user?.role)
+        // Signed in by email link: offer to set (or reset) a password so next time no email is needed.
+        router.push(`${CONFIG.ROUTES.AUTH.SET_PASSWORD}?next=${encodeURIComponent(home)}${session?.needsPassword ? "&first=1" : ""}`)
+    }, [router])
 
     const handleVerifyMagicLink = useCallback(async () => {
         if (startedRef.current) return
@@ -27,16 +37,14 @@ export const VerifyMagicLinkScreen = () => {
         const toastId = toast.loading("Please wait while we verify your sign-in link...")
         try {
             if (token) {
-                const data = await apiService.verifyMagicLink(token) as ApiResponse<{ user?: IUserProfileInfo; accessToken?: string; refreshToken?: string; needsPassword?: boolean }>
+                const data = await apiService.verifyMagicLink(token) as ApiResponse<{ user?: IUserProfileInfo; accessToken?: string; refreshToken?: string; needsPassword?: boolean; twoFactorRequired?: boolean; challenge?: string }>
                 if (!data.success) {
                     logger({ type: LoggerLevel.ERROR, message: getApiDisplayMessage(data, "Unable to verify magic link."), showToast: true })
                     setVerifyingStatus(MagicLinkStatus.ERROR)
+                } else if (data.data?.twoFactorRequired && data.data.challenge) {
+                    setChallenge(data.data.challenge)
                 } else {
-                    saveSession(data.data?.accessToken, data.data?.user)
-                    setVerifyingStatus(MagicLinkStatus.VERIFIED)
-                    const home = getPostLoginHomePath(data.data?.user?.role)
-                    // Signed in by email link: offer to set (or reset) a password so next time no email is needed.
-                    router.push(`${CONFIG.ROUTES.AUTH.SET_PASSWORD}?next=${encodeURIComponent(home)}${data.data?.needsPassword ? "&first=1" : ""}`)
+                    finishSignIn(data.data)
                 }
             } else {
                 logger({ type: LoggerLevel.ERROR, message: "Unable to verify magic link please try again", showToast: true })
@@ -49,7 +57,7 @@ export const VerifyMagicLinkScreen = () => {
         } finally {
             toast.dismiss(toastId)
         }
-    }, [token, router])
+    }, [token, router, finishSignIn])
 
     useEffect(() => {
         handleVerifyMagicLink()
@@ -59,6 +67,20 @@ export const VerifyMagicLinkScreen = () => {
         logger({ type: LoggerLevel.ERROR, message: "Unable to verify magic link please try again", showToast: true })
         router.push(CONFIG.ROUTES.PUBLIC.HOME)
         return null
+    }
+
+    if (challenge) {
+        return (
+            <div className="flex min-h-[70vh] items-center justify-center px-4">
+                <main className="bg-card w-full max-w-md space-y-4 rounded-3xl border p-8 shadow-xl">
+                    <div>
+                        <h1 className="text-xl font-semibold">Two-factor sign-in</h1>
+                        <p className="text-muted-foreground text-sm">One more step to confirm it&apos;s you.</p>
+                    </div>
+                    <TwoFactorPrompt challenge={challenge} onSuccess={finishSignIn} onCancel={() => router.push(CONFIG.ROUTES.PUBLIC.HOME)} />
+                </main>
+            </div>
+        )
     }
 
     const statusContent = VERIFY_MAGIC_LINK_STATUS_CONTENT[verifyingStatus]
