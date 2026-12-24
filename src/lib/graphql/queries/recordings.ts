@@ -14,6 +14,7 @@ const RECORDING_FIELDS = `
     sizeBytes
     isPublished
     driveFileId
+    hasCaptions
     driveFileName
     createdAt
 `;

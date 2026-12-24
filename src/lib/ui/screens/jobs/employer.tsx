@@ -1,5 +1,7 @@
 "use client"
 
+import { WhatsNewButton } from "@/lib/ui/useable-components/whats-new"
+
 import { useState, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -100,6 +102,7 @@ export function EmployerLayout({ children }: { children: ReactNode }) {
             <p className="text-sm font-semibold">Employer dashboard</p>
             <p className="text-muted-foreground truncate text-xs">{userProfileInfo?.email}</p>
           </div>
+          <WhatsNewButton />
           <ThemeSwitcher />
           <Button variant="outline" size="sm" onClick={() => void logout()}>
             <LogOutIcon className="size-4" /> Sign out
@@ -124,7 +127,7 @@ export function EmployerLayout({ children }: { children: ReactNode }) {
           })}
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6">{children}</main>
     </div>
   )
 }

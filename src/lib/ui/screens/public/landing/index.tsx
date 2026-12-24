@@ -8,6 +8,7 @@ import { ArrowRightIcon, CheckIcon, ChevronRightIcon, StarIcon } from "lucide-re
 import { cn, courseFreeTag } from "@/lib/helpers"
 import { GET_PUBLIC_SITE_STATS } from "@/lib/graphql"
 import { useCourses } from "@/lib/providers/courses"
+import { usePublicData, type PublicSiteStats } from "@/lib/providers/public-data"
 import {
   FreeTag,
   SectionLabel,
@@ -24,15 +25,6 @@ import { DealsSection } from "./deals"
 
 const ROUTES = CONFIG.ROUTES.PUBLIC
 
-type PublicSiteStats = {
-  students: number
-  projectsMarked: number
-  mentors: number
-  courses: number
-  lowestCourseFee: number | null
-  currency: string | null
-}
-
 /** FAQ entries (from the FAQ page) shown in the home page's short FAQ. */
 const HOME_FAQ_QUESTIONS = [
   "How much do courses cost?",
@@ -44,7 +36,8 @@ const HOME_FAQ_QUESTIONS = [
 export const LandingPageScreen = () => {
   const { courses, loading: coursesLoading } = useCourses()
   const { data: statsData } = useQuery<{ publicSiteStats: PublicSiteStats }>(GET_PUBLIC_SITE_STATS)
-  const stats = statsData?.publicSiteStats ?? null
+  const { stats: pageStats } = usePublicData()
+  const stats = statsData?.publicSiteStats ?? pageStats
 
   return (
     <div className="w-full min-w-0">
@@ -200,7 +193,7 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
           <div className="build-type build-type-2 bg-muted-foreground/25 mt-2 h-1 w-24 rounded-full" />
           <div className="build-type build-type-3 bg-muted-foreground/25 mt-1.5 h-1 w-20 rounded-full" />
           <div className="relative mt-3 w-fit">
-            <div className="build-press h-5 w-24 rounded bg-(--site-accent)" />
+            <div className="build-press h-5 w-24 rounded bg-(--site-accent-fill)" />
             <svg viewBox="0 0 12 16" className="build-cursor text-foreground absolute top-2.5 left-16 hidden size-3.5">
               <path d="M1 1 L1 13 L4.2 10 L6.4 15 L8.4 14.1 L6.2 9.2 L10.5 9.2 Z" fill="currentColor" stroke="white" strokeWidth="1" />
             </svg>
@@ -220,11 +213,11 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
               <span key={i} className="bg-muted-foreground size-1 rounded-full" />
             ))}
           </div>
-          <div className="build-msg-2 w-fit rounded-md bg-(--site-accent) px-2 py-1 text-[9px] text-white [grid-area:1/1]">
+          <div className="build-msg-2 w-fit rounded-md bg-(--site-accent-fill) px-2 py-1 text-[9px] text-white [grid-area:1/1]">
             Done. 3 key points found.
           </div>
         </div>
-        <div className="text-muted-foreground text-center font-mono text-[8px]">agent · retrieval · tools</div>
+        <div className="text-foreground text-center font-mono text-[8px]">agent · retrieval · tools</div>
       </div>
     )
   if (kind === "chart")
@@ -233,7 +226,7 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
         {[40, 55, 45, 95, 60].map((h, i) => (
           <div
             key={i}
-            className={cn("build-bar w-5 rounded-sm", i === 3 ? "bg-(--site-accent)" : "bg-muted-foreground/20")}
+            className={cn("build-bar w-5 rounded-sm", i === 3 ? "bg-(--site-accent-fill)" : "bg-muted-foreground/20")}
             style={{ height: `${h}%`, animationDelay: `${-i * 0.45}s` }}
           />
         ))}
@@ -362,7 +355,7 @@ export function StepLoop({ steps }: { steps: { t: string; d: string }[] }) {
             <span
               className={cn(
                 "relative flex size-6 items-center justify-center rounded-full border font-mono text-[10px]",
-                last ? "border-(--site-accent) bg-(--site-accent) text-white" : "border-foreground bg-background"
+                last ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "border-foreground bg-background"
               )}
             >
               {i + 1}
@@ -447,16 +440,13 @@ function CountUp({ value }: { value: string }) {
   return <span ref={ref}>{match && shown != null ? `${shown.toLocaleString()}${match[2]}` : value}</span>
 }
 
-export function statCells(stats: PublicSiteStats | null) {
-  const n = (v: number | undefined) => (v == null ? "—" : v.toLocaleString())
+export function statCells(stats: PublicSiteStats) {
+  const n = (v: number) => v.toLocaleString()
   return [
-    {
-      value: stats ? `${n(stats.students)}${stats.students > 0 ? "+" : ""}` : "—",
-      label: "students",
-    },
-    { value: n(stats?.projectsMarked), label: "projects marked" },
-    { value: n(stats?.mentors), label: "mentors" },
-    { value: n(stats?.courses), label: "courses" },
+    { value: `${n(stats.students)}${stats.students > 0 ? "+" : ""}`, label: "students" },
+    { value: n(stats.projectsMarked), label: "projects marked" },
+    { value: n(stats.mentors), label: "mentors" },
+    { value: n(stats.courses), label: "courses" },
   ]
 }
 
@@ -466,9 +456,11 @@ function ResultsSection({ stats }: { stats: PublicSiteStats | null }) {
       <div className={siteContainer}>
         <SectionLabel>{"// 004 results"}</SectionLabel>
         <SectionTitle>Proof, not promises.</SectionTitle>
-        <div className="mt-10">
-          <StatGrid cells={statCells(stats)} />
-        </div>
+        {stats && (
+          <div className="mt-10">
+            <StatGrid cells={statCells(stats)} />
+          </div>
+        )}
         <GoogleReviews />
       </div>
     </section>

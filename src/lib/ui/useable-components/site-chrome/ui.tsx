@@ -12,7 +12,7 @@ export const siteContainer = "mx-auto w-full max-w-[70rem] px-4 sm:px-6 lg:px-8"
 
 export const siteButton = {
   primary:
-    "inline-flex items-center justify-center gap-1.5 rounded-md bg-(--site-accent) px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-[transform,box-shadow,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-(--site-accent)/25 active:translate-y-0 active:scale-[0.98] disabled:opacity-50",
+    "inline-flex items-center justify-center gap-1.5 rounded-md bg-(--site-accent-fill) px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-[transform,box-shadow,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-(--site-accent)/25 active:translate-y-0 active:scale-[0.98] disabled:opacity-50",
   outline:
     "inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-muted/50 active:translate-y-0 active:scale-[0.98]",
   dark: "inline-flex items-center justify-center gap-1.5 rounded-md bg-foreground px-3.5 py-2 text-sm font-medium text-background transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98]",

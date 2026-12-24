@@ -304,7 +304,7 @@ export const AdminAssignmentsScreen = () => {
                           >
                             {url.split("/").pop() || "File"}
                           </a>
-                          <button
+                          <button aria-label="Remove attachment"
                             type="button"
                             className="text-destructive shrink-0"
                             onClick={() => setAttachmentUrls((prev) => prev.filter((u) => u !== url))}

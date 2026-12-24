@@ -27,3 +27,4 @@ export * from "./portfolio";
 export * from "./resume";
 export * from "./careers";
 export * from "./growth";
+export * from "./platform";

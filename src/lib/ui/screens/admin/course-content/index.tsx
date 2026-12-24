@@ -243,7 +243,7 @@ export const AdminCourseContentScreen = () => {
                           <a href={a.url} target="_blank" rel="noreferrer" className="truncate text-(--brand-secondary) hover:underline">
                             {a.filename || a.url}
                           </a>
-                          <button
+                          <button aria-label="Remove attachment"
                             type="button"
                             className="text-destructive shrink-0"
                             onClick={() => setAttachments((prev) => prev.filter((x) => x.url !== a.url))}

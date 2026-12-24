@@ -1,4 +1,4 @@
-import { CalendarIcon, FileTextIcon, LogsIcon, NewspaperIcon, SettingsIcon, TicketIcon, UsersIcon, LayoutDashboardIcon, UserPlusIcon, InboxIcon, ImageIcon, BookOpenIcon, BanknoteIcon, ClipboardCheckIcon, NotebookPenIcon, VideoIcon, ClipboardListIcon, TrendingUpIcon, ScrollTextIcon, FolderOpenIcon, UserCheckIcon, PlaySquareIcon, WalletIcon, ArchiveIcon, UsersRoundIcon, MessageCircleQuestionIcon, TicketPercentIcon, MegaphoneIcon, BriefcaseIcon, TriangleAlertIcon, ChartColumnIcon, PartyPopperIcon, FilterIcon, StarIcon, MapIcon, LightbulbIcon, GaugeIcon } from "lucide-react"
+import { ActivityIcon, QuoteIcon, CalendarIcon, FileTextIcon, LogsIcon, NewspaperIcon, SettingsIcon, TicketIcon, UsersIcon, LayoutDashboardIcon, UserPlusIcon, InboxIcon, ImageIcon, BookOpenIcon, BanknoteIcon, ClipboardCheckIcon, NotebookPenIcon, VideoIcon, ClipboardListIcon, TrendingUpIcon, ScrollTextIcon, FolderOpenIcon, UserCheckIcon, PlaySquareIcon, WalletIcon, ArchiveIcon, UsersRoundIcon, MessageCircleQuestionIcon, TicketPercentIcon, MegaphoneIcon, BriefcaseIcon, TriangleAlertIcon, ChartColumnIcon, PartyPopperIcon, FilterIcon, StarIcon, MapIcon, LightbulbIcon, GaugeIcon } from "lucide-react"
 import { CONFIG } from "./config"
 import { UserRole } from "@/utils/enums/user"
 
@@ -17,7 +17,9 @@ export const ADMIN_SIDEBAR_ITEMS = [
     { label: "News", href: CONFIG.ROUTES.ADMIN.NEWS, icon: NewspaperIcon, disabled: false, roles: ADMIN_ONLY },
     { label: "Articles", href: CONFIG.ROUTES.ADMIN.ARTICLES, icon: FileTextIcon, disabled: false, roles: ADMIN_ONLY },
     { label: "Logs", href: CONFIG.ROUTES.ADMIN.LOGS, icon: LogsIcon, disabled: false, roles: ADMIN_ONLY },
-    { label: "Settings", href: CONFIG.ROUTES.ADMIN.SETTINGS, icon: SettingsIcon, disabled: false, roles: ADMIN_ONLY },
+    { label: "Settings", href: CONFIG.ROUTES.ADMIN.SETTINGS, icon: SettingsIcon, disabled: false, roles: ALL_STAFF },
+    { label: "System", href: CONFIG.ROUTES.ADMIN.SYSTEM, icon: ActivityIcon, disabled: false, roles: ADMIN_ONLY },
+    { label: "Reviews & stories", href: CONFIG.ROUTES.ADMIN.TESTIMONIALS, icon: QuoteIcon, disabled: false, roles: ADMIN_ONLY },
     { label: "Events", href: CONFIG.ROUTES.ADMIN.EVENTS, icon: CalendarIcon, disabled: false, roles: ADMIN_ONLY },
     { label: "Courses", href: CONFIG.ROUTES.ADMIN.COURSES, icon: TicketIcon, disabled: false, roles: ADMIN_ONLY },
     { label: "Payments", href: CONFIG.ROUTES.ADMIN.PAYMENTS, icon: BanknoteIcon, disabled: false, roles: ADMIN_ONLY },

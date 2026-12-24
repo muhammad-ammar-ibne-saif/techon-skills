@@ -349,7 +349,7 @@ export const StudentFeesScreen = () => {
           <DialogPrimitive.Content
             className="bg-card text-primary data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-right fixed left-1/2 top-1/2 z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border shadow-xl outline-none transition-all duration-300"
           >
-            <button
+            <button aria-label="Close"
               type="button"
               onClick={() => setOpen(false)}
               className="absolute top-4 right-4 z-10 rounded-full p-1 transition-colors hover:bg-background/50"
@@ -376,7 +376,7 @@ export const StudentFeesScreen = () => {
                       <div className="mt-1 flex items-center justify-between gap-2">
                         <div className="font-mono text-lg font-semibold">{bankDetails.accountNumber || "—"}</div>
                         {bankDetails.accountNumber && (
-                          <Button
+                          <Button aria-label="Copy account number"
                             type="button"
                             variant="ghost"
                             size="icon"

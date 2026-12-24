@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useMutation, useQuery } from "@apollo/client/react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
@@ -11,6 +11,7 @@ import {
   EyeOffIcon,
   Loader2Icon,
   PencilIcon,
+  CaptionsIcon,
   PlusIcon,
   ShieldCheckIcon,
   Trash2Icon,
@@ -33,15 +34,17 @@ import {
   GET_RECORDINGS_FOR_STAFF,
   GET_RECORDINGS_SETUP,
   UPDATE_RECORDING,
+  SET_RECORDING_CAPTIONS,
 } from "@/lib/graphql"
 import { filterCoursesForGrader } from "@/lib/helpers/grader-courses"
-import { formatDate, getStaffEyebrow } from "@/lib/helpers"
+import { formatDate, getGraphQLErrorMessage, getStaffEyebrow } from "@/lib/helpers"
 import { useUser } from "@/lib/providers/user"
 import { CONFIG } from "@/utils/constants"
 
 import { DriveFolders } from "./drive-folders"
 
 type RecordingRow = {
+  hasCaptions?: boolean
   id: string
   courseId: string
   course?: { id: string; title: string } | null
@@ -140,6 +143,9 @@ export const AdminRecordingsScreen = () => {
     },
     onError: (e) => toast.error(e.message),
   })
+  const captionsInput = useRef<HTMLInputElement>(null)
+  const captionsTarget = useRef<string | null>(null)
+  const [setCaptions] = useMutation(SET_RECORDING_CAPTIONS)
   const [checkAccess] = useMutation<{ checkRecordingAccess: { ok: boolean; message: string } }>(CHECK_RECORDING_ACCESS)
 
   const openCreate = () => {
@@ -326,6 +332,19 @@ export const AdminRecordingsScreen = () => {
                           <Button variant="ghost" size="icon" title="Check Drive access" onClick={() => runCheck(r)}>
                             <CheckCircle2Icon className="size-4" />
                           </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            title={r.hasCaptions ? "Replace captions" : "Add captions (.vtt or .srt)"}
+                            aria-label={`${r.hasCaptions ? "Replace" : "Add"} captions for ${r.title}`}
+                            className={r.hasCaptions ? "text-emerald-600" : undefined}
+                            onClick={() => {
+                              captionsTarget.current = r.id
+                              captionsInput.current?.click()
+                            }}
+                          >
+                            <CaptionsIcon className="size-4" aria-hidden />
+                          </Button>
                           <Button variant="ghost" size="icon" title="Edit" onClick={() => openEdit(r)}>
                             <PencilIcon className="size-4" />
                           </Button>
@@ -358,6 +377,29 @@ export const AdminRecordingsScreen = () => {
         variant="destructive"
         onConfirm={() => deleteId && deleteRecording({ variables: { id: deleteId } })}
         loading={deleting}
+      />
+
+      <input
+        ref={captionsInput}
+        type="file"
+        accept=".vtt,.srt,text/vtt"
+        className="sr-only"
+        tabIndex={-1}
+        aria-label="Caption file"
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ""
+          const recordingId = captionsTarget.current
+          if (!file || !recordingId) return
+          void file
+            .text()
+            .then((captions) => setCaptions({ variables: { recordingId, captions } }))
+            .then(() => {
+              toast.success("Captions saved")
+              return refetch()
+            })
+            .catch((err) => toast.error(getGraphQLErrorMessage(err, "Could not save the captions")))
+        }}
       />
 
       <RecordingPlayerDialog

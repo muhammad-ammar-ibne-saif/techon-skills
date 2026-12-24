@@ -69,7 +69,7 @@ function ScorePicker({ value, onChange, label }: { value: number; onChange: (n: 
           onClick={() => onChange(n)}
           className={cn(
             "size-8 rounded-md border text-sm font-medium",
-            value === n ? "border-(--site-accent) bg-(--site-accent) text-white" : "hover:bg-muted"
+            value === n ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "hover:bg-muted"
           )}
         >
           {n}

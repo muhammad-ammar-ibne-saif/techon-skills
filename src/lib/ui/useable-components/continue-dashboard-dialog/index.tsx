@@ -16,10 +16,11 @@ import { ResponseStatus } from "@/utils/enums/magic-link"
 
 import toast from "react-hot-toast"
 import { useUser } from "@/lib/providers/user"
+import { TwoFactorPrompt, type TwoFactorSession } from "@/lib/ui/useable-components/two-factor"
 
 type Mode = "password" | "link"
 
-type LoginData = { user?: IUserProfileInfo; accessToken?: string; passwordNotSet?: boolean }
+type LoginData = { user?: IUserProfileInfo; accessToken?: string; passwordNotSet?: boolean; twoFactorRequired?: boolean; challenge?: string }
 
 /** `plain` renders a text-style "Log in" / "Dashboard" trigger styled only by `className` (home page nav). */
 export const ContinueToDashboardDialog = ({ className, plain = false }: { className?: string; plain?: boolean }) => {
@@ -34,6 +35,15 @@ export const ContinueToDashboardDialog = ({ className, plain = false }: { classN
   const [submittedEmail, setSubmittedEmail] = useState("")
   const [responseMessage, setResponseMessage] = useState<string | null>(null)
   const [responseStatus, setResponseStatus] = useState<ResponseStatus>(ResponseStatus.INFO)
+  const [challenge, setChallenge] = useState<string | null>(null)
+
+  const finishSignIn = async (session: TwoFactorSession) => {
+    saveSession(session.accessToken, session.user)
+    await refetchProfile()
+    toast.success("Signed in")
+    setOpen(false)
+    router.push(getPostLoginHomePath(session.user?.role))
+  }
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -54,12 +64,12 @@ export const ContinueToDashboardDialog = ({ className, plain = false }: { classN
     setBusy(true)
     try {
       const data: ApiResponse<LoginData> = await apiService.login<LoginData>(email, formData.password)
+      if (data.success && data.data?.twoFactorRequired && data.data.challenge) {
+        setChallenge(data.data.challenge)
+        return
+      }
       if (data.success && data.data?.accessToken) {
-        saveSession(data.data.accessToken, data.data.user)
-        await refetchProfile()
-        toast.success("Signed in")
-        setOpen(false)
-        router.push(getPostLoginHomePath(data.data.user?.role))
+        await finishSignIn(data.data)
         return
       }
       if (data.data?.passwordNotSet) {
@@ -116,6 +126,7 @@ export const ContinueToDashboardDialog = ({ className, plain = false }: { classN
 
   const resetDialog = () => {
     setMode("password")
+    setChallenge(null)
     setSubmitted(false)
     setSubmittedEmail("")
     setResponseMessage(null)
@@ -171,7 +182,15 @@ export const ContinueToDashboardDialog = ({ className, plain = false }: { classN
           )}
         >
           <div className="p-6 sm:p-8">
-            {showLinkSent ? (
+            {challenge ? (
+              <div className="space-y-4">
+                <div>
+                  <DialogPrimitive.Title className="text-primary text-lg font-semibold">Two-factor sign-in</DialogPrimitive.Title>
+                  <DialogPrimitive.Description className="text-muted-foreground text-sm">One more step to confirm it&apos;s you.</DialogPrimitive.Description>
+                </div>
+                <TwoFactorPrompt challenge={challenge} onSuccess={finishSignIn} onCancel={() => setChallenge(null)} />
+              </div>
+            ) : showLinkSent ? (
               <div className="py-4 text-center">
                 <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full bg-[var(--system-success)] text-white">
                   <CheckCircle2Icon className="size-9 animate-in zoom-in-50 duration-500" strokeWidth={2.5} />

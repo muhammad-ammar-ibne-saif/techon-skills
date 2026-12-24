@@ -32,3 +32,4 @@ export * from "./insights";
 export * from "./resume";
 export * from "./careers";
 export * from "./growth";
+export * from "./platform";

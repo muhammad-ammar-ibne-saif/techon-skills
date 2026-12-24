@@ -6,6 +6,7 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/helpers"
 import { GET_PUBLIC_SITE_STATS } from "@/lib/graphql"
+import { usePublicData, type PublicSiteStats } from "@/lib/providers/public-data"
 import { METHOD_STEPS, StatGrid, statCells, StepLoop } from "@/lib/ui/screens/public/landing"
 import {
   PageIntro,
@@ -25,7 +26,9 @@ const PRINCIPLES = [
 ]
 
 export const PublicAboutScreen = () => {
-  const { data } = useQuery<{ publicSiteStats: Parameters<typeof statCells>[0] }>(GET_PUBLIC_SITE_STATS)
+  const { data } = useQuery<{ publicSiteStats: PublicSiteStats }>(GET_PUBLIC_SITE_STATS)
+  const { stats: pageStats } = usePublicData()
+  const stats = data?.publicSiteStats ?? pageStats
 
   return (
     <div className="w-full">
@@ -68,15 +71,17 @@ export const PublicAboutScreen = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className={siteContainer}>
-          <SectionLabel>{"// 003 in numbers"}</SectionLabel>
-          <SectionTitle>Proof, not promises.</SectionTitle>
-          <div className="mt-10">
-            <StatGrid cells={statCells(data?.publicSiteStats ?? null)} />
+      {stats && (
+        <section className="py-16 sm:py-20">
+          <div className={siteContainer}>
+            <SectionLabel>{"// 003 in numbers"}</SectionLabel>
+            <SectionTitle>Proof, not promises.</SectionTitle>
+            <div className="mt-10">
+              <StatGrid cells={statCells(stats)} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="py-16 sm:py-20">
         <div className={cn(siteContainer, "grid gap-10 lg:grid-cols-2")}>

@@ -5,7 +5,7 @@ import { useLazyQuery, useMutation } from "@apollo/client/react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { Loader2Icon, RotateCcwIcon, XIcon } from "lucide-react"
 
-import { GET_RECORDING_PLAYBACK, SAVE_RECORDING_PROGRESS } from "@/lib/graphql"
+import { GET_RECORDING_CAPTIONS, GET_RECORDING_PLAYBACK, SAVE_RECORDING_PROGRESS } from "@/lib/graphql"
 import { formatClock } from "./clock"
 import { RecordingQuestions } from "./questions"
 
@@ -39,6 +39,28 @@ export function RecordingPlayerDialog({ recordingId, title, startAt, onClose }: 
   }, [recordingId, loadPlayback])
 
   const playback = recordingId ? data?.getRecordingPlayback : undefined
+
+  // Captions load as text and play from a local blob, so the viewer's access is checked by the API.
+  const [loadCaptions] = useLazyQuery<{ recordingCaptions: string | null }>(GET_RECORDING_CAPTIONS, { fetchPolicy: "network-only" })
+  const [captions, setCaptions] = useState<{ id: string; url: string } | null>(null)
+  useEffect(() => {
+    if (!recordingId) return
+    let live = true
+    let url: string | null = null
+    void loadCaptions({ variables: { recordingId } })
+      .then((res) => {
+        const vtt = res.data?.recordingCaptions
+        if (!live || !vtt) return
+        url = URL.createObjectURL(new Blob([vtt], { type: "text/vtt" }))
+        setCaptions({ id: recordingId, url })
+      })
+      .catch(() => undefined)
+    return () => {
+      live = false
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [recordingId, loadCaptions])
+  const captionsUrl = captions?.id === recordingId ? captions?.url : undefined
   // The stream URL that failed to load (e.g. Drive blocked it); a new URL clears it.
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   const failed = !!playback && failedUrl === playback.url
@@ -131,6 +153,7 @@ export function RecordingPlayerDialog({ recordingId, title, startAt, onClose }: 
                 disablePictureInPicture
                 onContextMenu={(e) => e.preventDefault()}
               >
+                {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="en" label="English" default />}
                 Your browser can&apos;t play this video.
               </video>
             )}

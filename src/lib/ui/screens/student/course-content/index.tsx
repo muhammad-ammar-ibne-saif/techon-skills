@@ -1,5 +1,7 @@
 "use client"
 
+import { CourseReviewCard } from "@/lib/ui/useable-components/course-review-card"
+
 import { useMemo, useState } from "react"
 import { useMutation, useQuery } from "@apollo/client/react"
 import { DownloadIcon, FolderOpenIcon, Loader2Icon, StarIcon } from "lucide-react"
@@ -206,6 +208,12 @@ export const StudentCourseContentScreen = () => {
               </CardContent>
             </Card>
           ))}
+        </div>
+      )}
+
+      {courseFilter !== "all" && (
+        <div className="mt-8 max-w-xl">
+          <CourseReviewCard key={courseFilter} courseId={courseFilter} />
         </div>
       )}
     </div>

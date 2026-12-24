@@ -341,7 +341,7 @@ export const AdminUsersScreen = () => {
                         </td>
                         <td className="p-4">
                           <div className="relative" ref={showActionMenu === user.id ? actionMenuRef : undefined}>
-                            <Button
+                            <Button aria-label="Open user actions"
                               type="button"
                               variant="ghost"
                               size="icon"
@@ -389,6 +389,15 @@ export const AdminUsersScreen = () => {
                                           onClick={() => { updateUserMutation({ variables: { input: { id: user.id, status: "ACTIVE" } } }); setShowActionMenu(null) }}
                                         >
                                           Mark as Active
+                                        </button>
+                                      )}
+                                      {isSuperAdmin && user.twoFactorEnabled && user.id !== userProfileInfo?.id && (
+                                        <button
+                                          type="button"
+                                          className="w-full flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-background/60 transition-colors"
+                                          onClick={() => { apiService.resetTwoFactor(user.id).then((r) => { if (r.success) { toast.success("Two-factor sign-in reset"); refetch(); } else toast.error(getApiDisplayMessage(r, "Failed")); }); setShowActionMenu(null) }}
+                                        >
+                                          Reset two-factor
                                         </button>
                                       )}
                                       <button

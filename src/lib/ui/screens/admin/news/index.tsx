@@ -157,10 +157,10 @@ export const AdminNewsScreen = () => {
                       <td className="p-4 text-muted-foreground text-xs">{formatDate(p.createdAt)}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => openEdit(p)}>
+                          <Button aria-label="Edit post" variant="ghost" size="icon" onClick={() => openEdit(p)}>
                             <PencilIcon className="size-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(p.id)} disabled={deleting}>
+                          <Button aria-label="Delete post" variant="ghost" size="icon" className="text-destructive" onClick={() => handleDelete(p.id)} disabled={deleting}>
                             <Trash2Icon className="size-4" />
                           </Button>
                         </div>

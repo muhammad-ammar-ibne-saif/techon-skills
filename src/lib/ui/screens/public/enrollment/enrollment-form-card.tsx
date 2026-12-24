@@ -433,6 +433,7 @@ export function EnrollmentFormCard({
             <input
               type="file"
               accept="image/*"
+              aria-label="Fee payment screenshot"
               className={fileInputClass}
               onChange={(e) => {
                 const f = e.target.files?.[0] ?? null

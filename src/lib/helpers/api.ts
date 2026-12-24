@@ -1,6 +1,11 @@
 import { CONFIG, HTTP_RESPONSES } from "@/utils/constants";
 import { ApiResponse } from "@/utils/interfaces";
 
+/** The message from a failed GraphQL call, for showing to the user. */
+export function getGraphQLErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
+}
+
 export function getApiDisplayMessage(
   response: { detail?: string; message?: string },
   fallback: string
