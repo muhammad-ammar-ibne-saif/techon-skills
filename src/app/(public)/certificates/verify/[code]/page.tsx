@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { PublicCertificateVerifyScreen } from "@/lib/ui/screens/public/certificates/verify"
 
 const SITE_NAME = "TechOn Skills"
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://techonskills.com"
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.techonskills.com"
 
 type Props = { params: Promise<{ code: string }> }
 
