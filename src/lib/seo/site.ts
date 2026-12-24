@@ -6,7 +6,8 @@ export const SITE = {
   name: "TechOn Skills",
   shortName: "TechOn",
   legalName: "Cloudrika Technologies",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://techonskills.com").replace(/\/+$/, ""),
+  /** Always www: the address without it only redirects there. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.techonskills.com").replace("://techonskills.com", "://www.techonskills.com").replace(/\/+$/, ""),
   tagline: "AI-Powered Learning. Real Projects. Real Jobs.",
   /** The phrase after the name in the home page and default titles. */
   headline: "AI-Powered IT & Coding Courses in Lahore",

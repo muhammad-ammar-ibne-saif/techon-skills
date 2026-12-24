@@ -9,7 +9,7 @@ const ORGANIZATION = "TechOn Skills"
 
 /** Public page anyone can open to check the certificate is genuine. */
 export function certificateVerifyUrl(code: string) {
-  const base = typeof window !== "undefined" ? window.location.origin : process.env.NEXT_PUBLIC_SITE_URL || "https://techonskills.com"
+  const base = typeof window !== "undefined" ? window.location.origin : process.env.NEXT_PUBLIC_SITE_URL || "https://www.techonskills.com"
   return `${base.replace(/\/$/, "")}/certificates/verify/${encodeURIComponent(code)}`
 }
 

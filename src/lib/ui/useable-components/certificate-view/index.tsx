@@ -35,7 +35,7 @@ const H = 794
 
 /** Always the public site's address (same on server and browser, and right for a printed QR code). */
 function buildVerifyUrl(code: string, verifyBaseUrl?: string) {
-  const base = verifyBaseUrl ?? (process.env.NEXT_PUBLIC_SITE_URL || "https://techonskills.com")
+  const base = verifyBaseUrl ?? (process.env.NEXT_PUBLIC_SITE_URL || "https://www.techonskills.com")
   return `${base.replace(/\/$/, "")}/certificates/verify/${code}`
 }
 
