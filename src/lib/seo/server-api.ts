@@ -1,6 +1,11 @@
-import { COURSES } from "@/lib/data/public-courses"
+import type { PublicData, PublicSiteStats } from "@/lib/providers/public-data"
+import type { IApiCourse } from "@/lib/helpers/course"
 
 const GRAPHQL_URL = process.env.NEXT_PUBLIC_BACKEND_GRAPHQL_URL || "http://localhost:8080/graphql-techonskills"
+
+/** The API sends some dates as epoch milliseconds in a string, which `new Date()` and search engines reject: make them ISO. */
+const isoDates = (key: string, value: unknown) =>
+  typeof value === "string" && /(At|deadline)$/.test(key) && /^\d{12,14}$/.test(value) ? new Date(Number(value)).toISOString() : value
 
 /**
  * Public data for metadata, structured data and the sitemap, fetched on the server and cached.
@@ -16,7 +21,7 @@ export async function serverGql<T>(query: string, variables: Record<string, unkn
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return null
-    const json = (await res.json()) as { data?: T; errors?: unknown[] }
+    const json = JSON.parse(await res.text(), isoDates) as { data?: T; errors?: unknown[] }
     return json.data ?? null
   } catch {
     return null
@@ -44,32 +49,36 @@ export type SeoCourse = {
 
 const COURSE_FIELDS = `id slug title subtitle heroDescription subDescription courseDurationInMonths feePerMonth totalFee totalNumberOfInstallments currency isFree technologies { label } updatedAt`
 
-const fallbackCourses = (): SeoCourse[] =>
-  COURSES.map((c) => ({
-    slug: c.slug,
-    title: c.title,
-    subtitle: c.subtitle ?? "",
-    heroDescription: c.heroDescription ?? "",
-    subDescription: c.subDescription ?? "",
-    courseDurationInMonths: c.courseDurationInMonths,
-    feePerMonth: c.feePerMonth,
-    totalFee: c.totalFee,
-    totalNumberOfInstallments: c.totalNumberOfInstallments,
-    currency: c.currency ?? "PKR",
-    technologies: (c.technologiesSection?.technologies ?? []).map((t) => ({ label: t.label })),
-  }))
-
 export async function getSeoCourses(): Promise<SeoCourse[]> {
   const data = await serverGql<{ getCourses: SeoCourse[] }>(`query SeoCourses { getCourses { ${COURSE_FIELDS} } }`)
-  return data?.getCourses?.length ? data.getCourses : fallbackCourses()
+  return data?.getCourses ?? []
 }
 
-export async function getSeoCourse(slug: string): Promise<SeoCourse | null> {
+/** The course, null when there is no such course, or undefined when the API could not be reached. */
+export async function getSeoCourse(slug: string): Promise<SeoCourse | null | undefined> {
   const data = await serverGql<{ getCourseBySlug: SeoCourse | null }>(
     `query SeoCourse($slug: String!) { getCourseBySlug(slug: $slug) { ${COURSE_FIELDS} } }`,
     { slug }
   )
-  return data?.getCourseBySlug ?? fallbackCourses().find((c) => c.slug === slug) ?? null
+  return data ? data.getCourseBySlug : undefined
+}
+
+/** Courses, counts and the number of open jobs for the public pages. */
+export async function getPublicData(): Promise<PublicData> {
+  const [courses, stats, jobs] = await Promise.all([
+    serverGql<{ getCourses: Omit<IApiCourse, "articleFeatures">[] }>(
+      `query PublicCourses { getCourses { id title slug subtitle subDescription heroDescription totalFee feePerMonth courseDurationInMonths totalNumberOfInstallments currency isFree freeLabel technologies { label description logo } } }`
+    ),
+    serverGql<{ publicSiteStats: PublicSiteStats }>(
+      `query PublicStats { publicSiteStats { students projectsMarked mentors courses lowestCourseFee currency } }`
+    ),
+    serverGql<{ jobs: { total: number } }>(`query OpenJobs { jobs(page: 1, limit: 1) { total } }`),
+  ])
+  return {
+    courses: courses?.getCourses.map((c) => ({ ...c, articleFeatures: [] })) ?? null,
+    stats: stats?.publicSiteStats ?? null,
+    openJobs: jobs?.jobs.total ?? null,
+  }
 }
 
 /* ------------------------------------------------------------------ jobs and companies */

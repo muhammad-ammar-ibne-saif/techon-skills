@@ -16,7 +16,7 @@ export default async function CoursesPage() {
   const courses = await getSeoCourses()
   return (
     <>
-      <JsonLd data={[courseListLd(courses), breadcrumbLd([{ name: "Courses", path: "/courses" }])]} />
+      <JsonLd data={[...(courses.length ? [courseListLd(courses)] : []), breadcrumbLd([{ name: "Courses", path: "/courses" }])]} />
       <PublicCoursesScreen />
     </>
   )

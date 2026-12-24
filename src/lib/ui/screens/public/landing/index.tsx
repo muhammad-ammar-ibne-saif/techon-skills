@@ -8,6 +8,7 @@ import { ArrowRightIcon, CheckIcon, ChevronRightIcon, StarIcon } from "lucide-re
 import { cn, courseFreeTag } from "@/lib/helpers"
 import { GET_PUBLIC_SITE_STATS } from "@/lib/graphql"
 import { useCourses } from "@/lib/providers/courses"
+import { usePublicData, type PublicSiteStats } from "@/lib/providers/public-data"
 import {
   FreeTag,
   SectionLabel,
@@ -24,15 +25,6 @@ import { DealsSection } from "./deals"
 
 const ROUTES = CONFIG.ROUTES.PUBLIC
 
-type PublicSiteStats = {
-  students: number
-  projectsMarked: number
-  mentors: number
-  courses: number
-  lowestCourseFee: number | null
-  currency: string | null
-}
-
 /** FAQ entries (from the FAQ page) shown in the home page's short FAQ. */
 const HOME_FAQ_QUESTIONS = [
   "How much do courses cost?",
@@ -44,7 +36,8 @@ const HOME_FAQ_QUESTIONS = [
 export const LandingPageScreen = () => {
   const { courses, loading: coursesLoading } = useCourses()
   const { data: statsData } = useQuery<{ publicSiteStats: PublicSiteStats }>(GET_PUBLIC_SITE_STATS)
-  const stats = statsData?.publicSiteStats ?? null
+  const { stats: pageStats } = usePublicData()
+  const stats = statsData?.publicSiteStats ?? pageStats
 
   return (
     <div className="w-full min-w-0">
@@ -447,16 +440,13 @@ function CountUp({ value }: { value: string }) {
   return <span ref={ref}>{match && shown != null ? `${shown.toLocaleString()}${match[2]}` : value}</span>
 }
 
-export function statCells(stats: PublicSiteStats | null) {
-  const n = (v: number | undefined) => (v == null ? "—" : v.toLocaleString())
+export function statCells(stats: PublicSiteStats) {
+  const n = (v: number) => v.toLocaleString()
   return [
-    {
-      value: stats ? `${n(stats.students)}${stats.students > 0 ? "+" : ""}` : "—",
-      label: "students",
-    },
-    { value: n(stats?.projectsMarked), label: "projects marked" },
-    { value: n(stats?.mentors), label: "mentors" },
-    { value: n(stats?.courses), label: "courses" },
+    { value: `${n(stats.students)}${stats.students > 0 ? "+" : ""}`, label: "students" },
+    { value: n(stats.projectsMarked), label: "projects marked" },
+    { value: n(stats.mentors), label: "mentors" },
+    { value: n(stats.courses), label: "courses" },
   ]
 }
 
@@ -466,9 +456,11 @@ function ResultsSection({ stats }: { stats: PublicSiteStats | null }) {
       <div className={siteContainer}>
         <SectionLabel>{"// 004 results"}</SectionLabel>
         <SectionTitle>Proof, not promises.</SectionTitle>
-        <div className="mt-10">
-          <StatGrid cells={statCells(stats)} />
-        </div>
+        {stats && (
+          <div className="mt-10">
+            <StatGrid cells={statCells(stats)} />
+          </div>
+        )}
         <GoogleReviews />
       </div>
     </section>

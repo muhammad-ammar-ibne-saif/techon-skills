@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
 
 import { JsonLd, breadcrumbLd } from "@/lib/seo/json-ld"
 import { pageMetadata } from "@/lib/seo/metadata"
@@ -12,13 +11,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/enrollment",
 })
 
-export default function EnrollmentPage() {
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+export default async function EnrollmentPage({ searchParams }: Props) {
+  // The form reads the URL's query. Awaiting it here sends the whole form in the HTML instead of a "Loading" message.
+  await searchParams
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Enrollment", path: "/enrollment" }])} />
-      <Suspense fallback={<div className="w-full px-4 py-12 sm:px-6 lg:px-8 2xl:px-10">Loading…</div>}>
-        <PublicEnrollmentScreen />
-      </Suspense>
+      <PublicEnrollmentScreen />
     </>
   )
 }

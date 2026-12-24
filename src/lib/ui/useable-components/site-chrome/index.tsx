@@ -7,6 +7,7 @@ import { MenuIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/helpers"
 import { useCourses } from "@/lib/providers/courses"
+import { usePublicData } from "@/lib/providers/public-data"
 import { ContinueToDashboardDialog } from "@/lib/ui/useable-components/continue-dashboard-dialog"
 import { ThemeSwitcher } from "@/lib/ui/useable-components/theme-switcher"
 import { CONFIG, SITE_PHONE_DISPLAY, SITE_PHONE_TEL_HREF, SITE_WHATSAPP_URL } from "@/utils/constants"
@@ -27,6 +28,9 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   const pathname = usePathname()
+  // No Jobs link while the board is known to be empty; it returns with the first open job.
+  const { openJobs } = usePublicData()
+  const navLinks = openJobs === 0 ? NAV_LINKS.filter((l) => l.href !== ROUTES.JOBS) : NAV_LINKS
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -53,7 +57,7 @@ export function SiteHeader() {
           <BrandLogo />
         </Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
-          {NAV_LINKS.map((l) => (
+          {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -95,7 +99,7 @@ export function SiteHeader() {
           aria-label="Main"
         >
           <div className={cn(siteContainer, "flex flex-col py-2")}>
-            {NAV_LINKS.map((l) => (
+            {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}

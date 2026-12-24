@@ -11,6 +11,7 @@ import { useQuery } from "@apollo/client/react"
 import { GET_COURSES, GET_MY_FEE_STATUS } from "@/lib/graphql"
 import { mapApiCourseToICourse, type IApiCourse } from "@/lib/helpers/course"
 import { COURSE_DISPLAY_BY_SLUG } from "@/utils/constants/course-display"
+import { usePublicData } from "@/lib/providers/public-data"
 import { useUser } from "@/lib/providers/user"
 import { UserRole } from "@/utils/enums/user"
 import type { ICourse, IStudentAssignment } from "@/utils/interfaces"
@@ -121,5 +122,16 @@ export function useCourses(): ICoursesContextValue {
   if (!ctx) {
     throw new Error("useCourses must be used within a CoursesProvider")
   }
-  return ctx
+  // On public pages, use the courses that came with the page until the live list arrives (or if it fails).
+  const { courses: pageCourses } = usePublicData()
+  return useMemo(() => {
+    if (ctx.courses.length || !pageCourses.length) return ctx
+    return {
+      ...ctx,
+      courses: pageCourses,
+      featuredCourses: deriveFeaturedCourses(pageCourses),
+      getCourseBySlug: (slug: string) => pageCourses.find((c) => c.slug === slug),
+      loading: false,
+    }
+  }, [ctx, pageCourses])
 }

@@ -12,6 +12,8 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const c = await getSeoCourse(slug)
+  // API unreachable: keep the page indexable, only a course that does not exist is hidden from search.
+  if (c === undefined) return { title: "Course" }
   if (!c) return { title: "Course", robots: { index: false, follow: true } }
   const cur = c.currency || "PKR"
   const fee = c.isFree ? "Free" : `${cur} ${c.feePerMonth.toLocaleString("en-US")}/month`
