@@ -27,16 +27,16 @@ export function PostLayout({
         <div className={cn(siteContainer, "max-w-3xl! py-12 sm:py-16")}>
           <Link
             href={backHref}
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-[11px]"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 text-sm"
           >
-            <ArrowLeftIcon className="size-3" aria-hidden /> {backLabel}
+            <ArrowLeftIcon className="size-4" aria-hidden /> {backLabel}
           </Link>
-          {meta && <SectionLabel className="mt-8">{`// ${meta}`}</SectionLabel>}
+          {meta && <p className="text-muted-foreground mt-6 text-sm">{meta}</p>}
           <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl">{title}</h1>
           {intro && <p className="text-muted-foreground mt-5 text-lg leading-relaxed">{intro}</p>}
         </div>
       </header>
-      <div className={cn(siteContainer, "max-w-3xl! py-12 sm:py-16")}>{children}</div>
+      <div className={cn(siteContainer, "max-w-3xl! py-10 sm:py-12")}>{children}</div>
     </article>
   )
 }
@@ -56,7 +56,3 @@ export function PostNotFound({ title, text, backHref, backLabel }: { title: stri
     </section>
   )
 }
-
-/** Typography for rich text from the CMS (articles). */
-export const postProse =
-  "prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-p:leading-7 prose-a:text-(--site-accent) prose-img:rounded-lg prose-img:border prose-img:border-border"

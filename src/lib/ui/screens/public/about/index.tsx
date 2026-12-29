@@ -51,7 +51,7 @@ export const PublicAboutScreen = () => {
   return (
     <div className="w-full">
       <section className={cn("border-border/60 border-b", siteDotGrid)}>
-        <div className={cn(siteContainer, "site-intro py-20 sm:py-28 lg:py-32")}>
+        <div className={cn(siteContainer, "site-intro py-16 sm:py-24")}>
           <SectionLabel>{"// about"}</SectionLabel>
           <h1 className="mt-5 max-w-4xl text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
             Watching is easy. Building is where you learn.
@@ -71,7 +71,7 @@ export const PublicAboutScreen = () => {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-20">
         <div className={cn(siteContainer, "grid items-center gap-12 lg:grid-cols-2 lg:gap-20")}>
           <div>
             <SectionTitle className="mt-0">You may know this feeling.</SectionTitle>
@@ -101,7 +101,7 @@ export const PublicAboutScreen = () => {
         </div>
       </section>
 
-      <section className="pt-8 pb-20 sm:pb-28">
+      <section className="pt-4 pb-14 sm:pb-20">
         <div className={siteContainer}>
           <SectionTitle className="mt-0 mb-12 max-w-2xl lg:mb-0">So here, every lesson ends in work. Follow one login page.</SectionTitle>
         </div>
@@ -112,7 +112,7 @@ export const PublicAboutScreen = () => {
         <MarkIt />
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-20">
         <div className={cn(siteContainer, "grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20")}>
           <div>
             <SectionTitle className="mt-0">Do that for a whole course, and the work speaks for you.</SectionTitle>
@@ -137,7 +137,7 @@ export const PublicAboutScreen = () => {
       </section>
 
       {review && (
-        <section className="pb-20 sm:pb-28">
+        <section className="pb-14 sm:pb-20">
           <figure className={siteContainer}>
             <blockquote className="max-w-4xl text-2xl leading-snug font-medium tracking-[-0.02em] text-balance sm:text-4xl">
               “{review.text}”
@@ -147,7 +147,7 @@ export const PublicAboutScreen = () => {
         </section>
       )}
 
-      <section className="bg-muted-surface py-20 sm:py-28">
+      <section className="bg-muted-surface py-14 sm:py-20">
         <div className={siteContainer}>
           <SectionTitle className="mt-0">What we promise, and what we don&apos;t.</SectionTitle>
           <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
@@ -177,7 +177,7 @@ export const PublicAboutScreen = () => {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="py-14 sm:py-20">
         <div className={cn(siteContainer, "grid gap-12 lg:grid-cols-2 lg:gap-20")}>
           <div>
             <SectionTitle className="mt-0">What would you build first?</SectionTitle>

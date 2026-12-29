@@ -1,4 +1,4 @@
-import { getSeoCourses } from "@/lib/seo/server-api"
+import { getSeoArticles, getSeoCourses } from "@/lib/seo/server-api"
 import { FAQS, SITE, absoluteUrl, snippet } from "@/lib/seo/site"
 
 /**
@@ -10,13 +10,13 @@ export const revalidate = 3600
 const money = (cur: string, n: number) => `${cur} ${n.toLocaleString("en-US")}`
 
 export async function GET() {
-  const courses = await getSeoCourses()
+  const [courses, articles] = await Promise.all([getSeoCourses(), getSeoArticles()])
 
   const courseLines = courses.map((c) => {
     const cur = c.currency || "PKR"
     const fee = c.isFree
       ? "free"
-      : `${money(cur, c.feePerMonth)} a month for ${c.courseDurationInMonths} months (${money(cur, c.totalFee)} total)`
+      : `${money(cur, c.totalFee)} for ${c.courseDurationInMonths} ${c.courseDurationInMonths === 1 ? "month" : "months"}, in full or in 2 installments`
     const about = snippet(c.heroDescription || c.subtitle || c.subDescription, 220)
     return `- [${c.title}](${absoluteUrl(`/courses/${c.slug}`)}): ${fee}.${about ? ` ${about}` : ""}`
   })
@@ -40,6 +40,10 @@ export async function GET() {
 ## Courses
 
 ${courseLines.join("\n")}
+
+## Articles
+
+${articles.map((x) => `- [${x.title}](${absoluteUrl(`/articles/${x.slug}`)}): ${snippet(x.excerpt, 200)}`).join("\n")}
 
 ## Pages
 

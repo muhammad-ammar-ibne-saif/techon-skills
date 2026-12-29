@@ -34,7 +34,7 @@ export default async function ArticlesPage() {
           breadcrumbLd([{ name: "Articles", path: "/articles" }]),
         ]}
       />
-      <PublicArticlesScreen />
+      <PublicArticlesScreen articles={articles} />
     </>
   )
 }

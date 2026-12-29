@@ -1,41 +1,16 @@
-"use client"
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
 
-import Image from "next/image"
-import { useQuery } from "@apollo/client/react"
-
-import { cn, formatDateLong, getImageSrc, isBackendImageUrl } from "@/lib/helpers"
-import { GET_ARTICLE_BY_SLUG } from "@/lib/graphql"
-import { siteContainer } from "@/lib/ui/useable-components/site-chrome/ui"
-import { PostLayout, PostNotFound, postProse } from "@/lib/ui/useable-components/site-chrome/post-layout"
+import type { SeoArticle } from "@/lib/seo/server-api"
+import { PostLayout, PostNotFound } from "@/lib/ui/useable-components/site-chrome/post-layout"
+import { siteButton, siteContainer } from "@/lib/ui/useable-components/site-chrome/ui"
 import { CONFIG } from "@/utils/constants"
+import { ArticleCover, articleMeta, articlePath } from "./shared"
 
-type ArticleDetail = {
-  id: string
-  title: string
-  slug: string
-  excerpt: string
-  content: string
-  coverImage: string
-  authorName: string
-  publishedAt: string | null
-  metaTitle: string
-  metaDescription: string
-  createdAt: string
-}
+const { ARTICLES, COURSES } = CONFIG.ROUTES.PUBLIC
 
-const ARTICLES = CONFIG.ROUTES.PUBLIC.ARTICLES
-
-export const PublicArticleDetailScreen = ({ slug }: { slug: string }) => {
-  const { data, loading, error } = useQuery<{ getArticleBySlug: ArticleDetail | null }>(GET_ARTICLE_BY_SLUG, {
-    variables: { slug },
-  })
-  const article = data?.getArticleBySlug
-
-  if (loading) {
-    return <div className={cn(siteContainer, "text-muted-foreground py-24 font-mono text-xs")}>loading article…</div>
-  }
-
-  if (error || !article) {
+export const PublicArticleDetailScreen = ({ article, more }: { article: SeoArticle | null; more: SeoArticle[] }) => {
+  if (!article)
     return (
       <PostNotFound
         title="Article not found"
@@ -44,31 +19,40 @@ export const PublicArticleDetailScreen = ({ slug }: { slug: string }) => {
         backLabel="Back to articles"
       />
     )
-  }
-
-  const meta = [
-    "article",
-    formatDateLong(article.publishedAt ?? article.createdAt),
-    article.authorName && `by ${article.authorName}`,
-  ]
-    .filter(Boolean)
-    .join(" · ")
 
   return (
-    <PostLayout backHref={ARTICLES} backLabel="all articles" meta={meta} title={article.title} intro={article.excerpt || undefined}>
-      {article.coverImage && (
-        <div className="border-border bg-muted-surface/40 relative mb-10 aspect-video w-full overflow-hidden rounded-lg border">
-          <Image
-            src={getImageSrc(article.coverImage) || article.coverImage}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 768px"
-            unoptimized={isBackendImageUrl(article.coverImage)}
-          />
-        </div>
+    <>
+      <PostLayout backHref={ARTICLES} backLabel="All articles" meta={articleMeta(article)} title={article.title} intro={article.excerpt || undefined}>
+        <ArticleCover article={article} className="mb-10" sizes="(max-width: 768px) 100vw, 44rem" />
+        {/* Our own articles are fixed text; ones from the admin panel are cleaned by the API. */}
+        <div className="site-prose" dangerouslySetInnerHTML={{ __html: article.content || "" }} />
+        {article.course && (
+          <div className="bg-muted-surface mt-12 rounded-xl p-6 sm:p-8">
+            <p className="text-xl font-semibold tracking-tight">Learn this by building it.</p>
+            <p className="text-muted-foreground mt-1 leading-relaxed">See the projects and the plan in {article.course.label}.</p>
+            <Link href={`${COURSES}/${article.course.slug}`} className={`${siteButton.primary} mt-5 min-h-11`}>
+              See the course <ArrowRightIcon className="size-4" aria-hidden />
+            </Link>
+          </div>
+        )}
+      </PostLayout>
+      {more.length > 0 && (
+        <section className="border-border/60 border-t py-12 sm:py-16">
+          <div className={siteContainer}>
+            <h2 className="text-2xl font-semibold tracking-tight">Read next</h2>
+            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+              {more.map((a) => (
+                <li key={a.slug}>
+                  <Link href={articlePath(a.slug)} className="group block">
+                    <ArticleCover article={a} sizes="(min-width: 40rem) 33vw, 100vw" />
+                    <h3 className="mt-3 leading-snug font-semibold text-balance transition-colors group-hover:text-(--site-accent)">{a.title}</h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       )}
-      <div className={postProse} dangerouslySetInnerHTML={{ __html: article.content || "" }} />
-    </PostLayout>
+    </>
   )
 }

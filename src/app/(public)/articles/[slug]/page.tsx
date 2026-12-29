@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { JsonLd, articleLd, breadcrumbLd } from "@/lib/seo/json-ld"
 import { pageMetadata } from "@/lib/seo/metadata"
-import { getSeoArticle } from "@/lib/seo/server-api"
+import { getSeoArticle, getSeoArticles } from "@/lib/seo/server-api"
 import { snippet } from "@/lib/seo/site"
 import { PublicArticleDetailScreen } from "@/lib/ui/screens/public/articles/detail"
 
@@ -26,7 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticleDetailPage({ params }: Props) {
   const { slug } = await params
-  const a = await getSeoArticle(slug)
+  const [a, all] = await Promise.all([getSeoArticle(slug), getSeoArticles()])
+  // The same topic first, then the newest.
+  const others = all.filter((x) => x.slug !== slug)
+  const more = [...others.filter((x) => a?.topic && x.topic === a.topic), ...others.filter((x) => !a?.topic || x.topic !== a.topic)].slice(0, 3)
   return (
     <>
       {a && (
@@ -40,7 +43,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           ]}
         />
       )}
-      <PublicArticleDetailScreen slug={slug} />
+      <PublicArticleDetailScreen article={a} more={more} />
     </>
   )
 }

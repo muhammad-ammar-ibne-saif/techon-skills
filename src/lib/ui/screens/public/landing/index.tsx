@@ -18,6 +18,7 @@ import { FAQS } from "@/utils/constants/faqs"
 import { GOOGLE_RATING, GOOGLE_REVIEWS, GOOGLE_WRITE_REVIEW_URL } from "@/utils/constants/google-reviews"
 import type { ICourse } from "@/utils/interfaces"
 import { DealsSection } from "./deals"
+import { MethodSection } from "./method-loop"
 import { PortalTourSection } from "./portal-tour"
 
 const ROUTES = CONFIG.ROUTES.PUBLIC
@@ -241,7 +242,7 @@ function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
 
 function BuildSection() {
   return (
-    <section id="build" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="build" className="scroll-mt-20 py-10 sm:py-14">
       <div className={siteContainer}>
         <SectionLabel>{"// 002 what you build"}</SectionLabel>
         <SectionTitle>Real projects, not slides.</SectionTitle>
@@ -291,7 +292,7 @@ export function CourseRows({ courses, loading }: { courses: ICourse[]; loading: 
                 {tools || c.subtitle}
               </span>
               <span className="text-muted-foreground col-start-2 row-start-3 font-mono text-[10px] sm:col-start-auto sm:row-start-auto sm:text-right">
-                {c.courseDurationInMonths} months
+                {c.courseDurationInMonths} {c.courseDurationInMonths === 1 ? "month" : "months"}
               </span>
               <ArrowRightIcon
                 className="col-start-3 row-start-1 size-4 transition-transform group-hover:translate-x-1 sm:col-start-auto sm:row-start-auto"
@@ -307,7 +308,7 @@ export function CourseRows({ courses, loading }: { courses: ICourse[]; loading: 
 
 function TracksSection({ courses, loading }: { courses: ICourse[]; loading: boolean }) {
   return (
-    <section id="courses" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="courses" className="scroll-mt-20 py-10 sm:py-14">
       <div className={siteContainer}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -326,61 +327,9 @@ function TracksSection({ courses, loading }: { courses: ICourse[]; loading: bool
   )
 }
 
-export const METHOD_STEPS = [
-  { t: "Learn", d: "Short lessons with one clear outcome." },
-  { t: "Practice", d: "Build it yourself the same day." },
-  { t: "Submit", d: "Send your project through the dashboard." },
-  { t: "Get marked", d: "Mentor feedback and a mark that stays on record." },
-]
-
-/** Numbered steps joined by a dashed line; the last step is highlighted. */
-export function StepLoop({ steps }: { steps: { t: string; d: string }[] }) {
-  return (
-    <ol className={cn("grid gap-8 sm:grid-cols-2 lg:gap-6", steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
-      {steps.map((s, i) => {
-        const last = i === steps.length - 1
-        return (
-          <li key={s.t} className="relative">
-            {!last && (
-              <span
-                aria-hidden
-                className="border-border absolute top-3 left-8 hidden w-[calc(100%-1rem)] border-t border-dashed lg:block"
-              />
-            )}
-            <span
-              className={cn(
-                "relative flex size-6 items-center justify-center rounded-full border font-mono text-[10px]",
-                last ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "border-foreground bg-background"
-              )}
-            >
-              {i + 1}
-            </span>
-            <div className="mt-4 text-[15px] font-semibold">{s.t}</div>
-            <p className="text-muted-foreground mt-1 max-w-56 text-xs leading-relaxed">{s.d}</p>
-          </li>
-        )
-      })}
-    </ol>
-  )
-}
-
-function MethodSection() {
-  return (
-    <section id="method" className="scroll-mt-20 py-20 sm:py-24">
-      <div className={siteContainer}>
-        <SectionLabel>{"// 004 method"}</SectionLabel>
-        <SectionTitle>One loop in every lesson.</SectionTitle>
-        <div className="mt-12">
-          <StepLoop steps={METHOD_STEPS} />
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function ResultsSection() {
   return (
-    <section id="results" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="results" className="scroll-mt-20 py-10 sm:py-14">
       <div className={siteContainer}>
         <SectionLabel>{"// 005 reviews"}</SectionLabel>
         <SectionTitle>Proof, not promises.</SectionTitle>
@@ -521,7 +470,7 @@ function FeesAndFaqSection() {
     (f): f is (typeof FAQS)[number] => Boolean(f)
   )
   return (
-    <section id="fees" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="fees" className="scroll-mt-20 py-10 sm:py-14">
       <div className={cn(siteContainer, "grid gap-14 lg:grid-cols-2 lg:gap-16")}>
         <div>
           <SectionLabel>{"// 006 enrollment"}</SectionLabel>
@@ -544,7 +493,8 @@ function FeesAndFaqSection() {
         </div>
         <div id="faq" className="scroll-mt-20">
           <SectionLabel>{"// 007 faq"}</SectionLabel>
-          <div className="mt-6 lg:mt-[4.6rem]">
+          <SectionTitle className="lg:sr-only">Questions</SectionTitle>
+          <div className="mt-6">
             <FaqList items={faqs} />
             <Link
               href={ROUTES.FAQS}

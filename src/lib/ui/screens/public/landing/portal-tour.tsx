@@ -57,7 +57,7 @@ export function PortalTourSection() {
   }, [])
 
   return (
-    <section id="portal" className="scroll-mt-20 pt-20 sm:pt-24">
+    <section id="portal" className="scroll-mt-20 pt-14 pb-10 sm:pt-20 sm:pb-14">
       <div className={siteContainer}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>

@@ -4,7 +4,7 @@ import type { ICourse, ICourseTechnologiesSection } from "@/utils/interfaces"
 export function formatCourseDuration(course: ICourse): string {
   const n = course.courseDurationInMonths
   if (n >= 12) return n === 12 ? "1 Year" : `${n / 12} Year (${n} months)`
-  return `${n} Months`
+  return n === 1 ? "1 Month" : `${n} Months`
 }
 
 /** The tag of a free course ("Free", "Complimentary"...), or null for a paid course. */
