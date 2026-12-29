@@ -1,4 +1,4 @@
-import type { PublicData, PublicSiteStats } from "@/lib/providers/public-data"
+import type { PublicData } from "@/lib/providers/public-data"
 import type { IApiCourse } from "@/lib/helpers/course"
 
 const GRAPHQL_URL = process.env.NEXT_PUBLIC_BACKEND_GRAPHQL_URL || "http://localhost:8080/graphql-techonskills"
@@ -63,20 +63,16 @@ export async function getSeoCourse(slug: string): Promise<SeoCourse | null | und
   return data ? data.getCourseBySlug : undefined
 }
 
-/** Courses, counts and the number of open jobs for the public pages. */
+/** Courses and the number of open jobs for the public pages. */
 export async function getPublicData(): Promise<PublicData> {
-  const [courses, stats, jobs] = await Promise.all([
+  const [courses, jobs] = await Promise.all([
     serverGql<{ getCourses: Omit<IApiCourse, "articleFeatures">[] }>(
       `query PublicCourses { getCourses { id title slug subtitle subDescription heroDescription totalFee feePerMonth courseDurationInMonths totalNumberOfInstallments currency isFree freeLabel technologies { label description logo } } }`
-    ),
-    serverGql<{ publicSiteStats: PublicSiteStats }>(
-      `query PublicStats { publicSiteStats { students projectsMarked mentors courses lowestCourseFee currency } }`
     ),
     serverGql<{ jobs: { total: number } }>(`query OpenJobs { jobs(page: 1, limit: 1) { total } }`),
   ])
   return {
     courses: courses?.getCourses.map((c) => ({ ...c, articleFeatures: [] })) ?? null,
-    stats: stats?.publicSiteStats ?? null,
     openJobs: jobs?.jobs.total ?? null,
   }
 }

@@ -1,12 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRightIcon, CheckIcon, ChevronRightIcon, StarIcon } from "lucide-react"
 
 import { cn, courseFreeTag } from "@/lib/helpers"
 import { useCourses } from "@/lib/providers/courses"
-import type { PublicSiteStats } from "@/lib/providers/public-data"
 import {
   FreeTag,
   SectionLabel,
@@ -38,11 +36,11 @@ export const LandingPageScreen = () => {
   return (
     <div className="w-full min-w-0">
       <Hero courses={courses} />
+      <PortalTourSection />
       <DealsSection />
       <BuildSection />
       <TracksSection courses={courses} loading={coursesLoading} />
       <MethodSection />
-      <PortalTourSection />
       <ResultsSection />
       <FeesAndFaqSection />
     </div>
@@ -245,7 +243,7 @@ function BuildSection() {
   return (
     <section id="build" className="scroll-mt-20 py-20 sm:py-24">
       <div className={siteContainer}>
-        <SectionLabel>{"// 001 what you build"}</SectionLabel>
+        <SectionLabel>{"// 002 what you build"}</SectionLabel>
         <SectionTitle>Real projects, not slides.</SectionTitle>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {BUILD_ITEMS.map((b) => (
@@ -313,7 +311,7 @@ function TracksSection({ courses, loading }: { courses: ICourse[]; loading: bool
       <div className={siteContainer}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel>{"// 002 courses"}</SectionLabel>
+            <SectionLabel>{"// 003 courses"}</SectionLabel>
             <SectionTitle>Pick a track.</SectionTitle>
           </div>
           <Link href={ROUTES.COURSES} className="text-muted-foreground hover:text-foreground font-mono text-[11px]">
@@ -370,7 +368,7 @@ function MethodSection() {
   return (
     <section id="method" className="scroll-mt-20 py-20 sm:py-24">
       <div className={siteContainer}>
-        <SectionLabel>{"// 003 method"}</SectionLabel>
+        <SectionLabel>{"// 004 method"}</SectionLabel>
         <SectionTitle>One loop in every lesson.</SectionTitle>
         <div className="mt-12">
           <StepLoop steps={METHOD_STEPS} />
@@ -378,73 +376,6 @@ function MethodSection() {
       </div>
     </section>
   )
-}
-
-/** Bordered row of big numbers with small mono captions. */
-export function StatGrid({ cells }: { cells: { value: string; label: string }[] }) {
-  return (
-    <dl className="border-border grid grid-cols-2 overflow-hidden rounded-lg border lg:grid-cols-4">
-      {cells.map((c, i) => (
-        <div
-          key={c.label}
-          className={cn(
-            "border-border px-5 py-6 sm:px-6",
-            i % 2 === 1 && "border-l",
-            i >= 2 && "border-t lg:border-t-0",
-            i === 2 && "lg:border-l"
-          )}
-        >
-          <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-            <CountUp value={c.value} />
-          </dd>
-          <dt className="text-muted-foreground mt-2 font-mono text-[10px]">{c.label}</dt>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
-/** Counts a leading number ("120+") up from 0 the first time it scrolls into view. */
-function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const match = /^(\d[\d,]*)(.*)$/.exec(value)
-  const target = match ? Number(match[1]!.replace(/,/g, "")) : null
-  const [shown, setShown] = useState<number | null>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || target == null || target === 0) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    let frame = 0
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return
-      observer.disconnect()
-      const start = performance.now()
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / 900)
-        setShown(Math.round(target * (1 - (1 - p) ** 3)))
-        if (p < 1) frame = requestAnimationFrame(tick)
-      }
-      frame = requestAnimationFrame(tick)
-    })
-    observer.observe(el)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [target])
-
-  return <span ref={ref}>{match && shown != null ? `${shown.toLocaleString()}${match[2]}` : value}</span>
-}
-
-export function statCells(stats: PublicSiteStats) {
-  const n = (v: number) => v.toLocaleString()
-  return [
-    { value: `${n(stats.students)}${stats.students > 0 ? "+" : ""}`, label: "students" },
-    { value: n(stats.projectsMarked), label: "projects marked" },
-    { value: n(stats.mentors), label: "mentors" },
-    { value: n(stats.courses), label: "courses" },
-  ]
 }
 
 function ResultsSection() {
