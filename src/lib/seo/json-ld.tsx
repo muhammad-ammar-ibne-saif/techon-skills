@@ -1,3 +1,4 @@
+import type { ICoursePage } from "@/utils/interfaces"
 import { SITE, absoluteUrl, snippet } from "./site"
 import type { SeoArticle, SeoCompany, SeoCourse, SeoCourseReviews, SeoJob, SeoNews, SeoPortfolio, SeoStory } from "./server-api"
 
@@ -93,14 +94,14 @@ export function courseDescription(c: SeoCourse) {
 }
 
 /** A course with its price, length and how it's taught. */
-export function courseLd(c: SeoCourse, reviews?: SeoCourseReviews): Thing {
+export function courseLd(c: SeoCourse, reviews?: SeoCourseReviews, page?: ICoursePage | null): Thing {
   const url = absoluteUrl(coursePath(c.slug))
   const months = c.courseDurationInMonths
   return {
     "@type": "Course",
     "@id": `${url}#course`,
     name: c.title,
-    description: courseDescription(c),
+    description: page?.intro ? snippet(page.intro, 300) : courseDescription(c),
     url,
     provider: orgRef,
     inLanguage: SITE.language,
@@ -128,9 +129,7 @@ export function courseLd(c: SeoCourse, reviews?: SeoCourseReviews): Thing {
       priceCurrency: c.currency || "PKR",
       availability: "https://schema.org/InStock",
       url: absoluteUrl("/enrollment"),
-      description: c.isFree
-        ? "Free"
-        : `${c.currency || "PKR"} ${c.feePerMonth.toLocaleString("en-US")} per month for ${months} months (${c.totalNumberOfInstallments} instalments).`,
+      description: c.isFree ? "Free" : `${c.currency || "PKR"} ${c.totalFee.toLocaleString("en-US")} for the whole course, in full or in 2 installments.`,
     },
     hasCourseInstance: {
       "@type": "CourseInstance",
@@ -142,27 +141,42 @@ export function courseLd(c: SeoCourse, reviews?: SeoCourseReviews): Thing {
   }
 }
 
-/** Plain-language questions about one course, answered from its own data. */
-export function courseFaqs(c: SeoCourse): { question: string; answer: string }[] {
-  const cur = c.currency || "PKR"
-  const skills = c.technologies.map((t) => t.label).filter(Boolean)
+/** "Digital Marketing course", without doubling the word for titles that already end in it. */
+export const courseName = (title: string) => (/\bcourse$/i.test(title.trim()) ? title.trim() : `${title.trim()} course`)
+
+/** Questions shown on a course page: the course's own first, then the ones everyone asks. */
+export function courseFaqs(c: SeoCourse, page?: ICoursePage | null): { question: string; answer: string }[] {
+  const fee = `${c.currency || "PKR"} ${c.totalFee.toLocaleString("en-US")}`
+  const length = c.courseDurationInMonths === 1 ? "1 month" : `${c.courseDurationInMonths} months`
   return [
+    ...(page?.faqs ?? []),
     {
-      question: `How much does the ${c.title} course cost at TechOn Skills?`,
+      question: `How much does the ${courseName(c.title)} cost?`,
       answer: c.isFree
-        ? `The ${c.title} course is free.`
-        : `${cur} ${c.feePerMonth.toLocaleString("en-US")} per month, ${cur} ${c.totalFee.toLocaleString("en-US")} in total, paid in ${c.totalNumberOfInstallments} monthly instalments.`,
+        ? "This course is free."
+        : `${fee} for the whole course. You can pay it in full, or half when you enroll and the rest the next month.`,
     },
     {
-      question: `How long is the ${c.title} course?`,
-      answer: `${c.courseDurationInMonths} months of live online classes on Google Meet, with recordings, assignments and graded projects on your student dashboard.`,
+      question: "How are classes held?",
+      answer: `Live online on Google Meet, for ${length}. Recordings and class files are on your dashboard, so you can catch up if you miss one.`,
     },
-    ...(skills.length
-      ? [{ question: `What will I learn in ${c.title}?`, answer: `You build real projects with ${skills.join(", ")}. ${courseDescription(c)}` }]
+    ...(page?.projects.length
+      ? [
+          {
+            question: "Can I choose my own final project?",
+            answer:
+              "Yes. You write a one-page proposal, your instructor reviews it and agrees the scope with you, and then you build it with regular reviews.",
+          },
+        ]
       : []),
     {
-      question: `Do I get a certificate for ${c.title}?`,
-      answer: "Yes. Students who complete the course receive a certificate with a QR code that anyone, including employers, can verify online.",
+      question: "Do I get a certificate?",
+      answer: "Yes, after you complete the course's assignments and requirements. It has a code that anyone, including employers, can check on our site.",
+    },
+    {
+      question: "Will this get me a job?",
+      answer:
+        "We don't promise a job. Students whose work stands out get introductions and guidance, and every student can use the portal's portfolio, CV and interview practice tools.",
     },
   ]
 }

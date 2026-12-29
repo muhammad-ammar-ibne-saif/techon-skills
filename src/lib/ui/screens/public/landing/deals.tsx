@@ -113,7 +113,7 @@ export function DealsSection() {
   const deals = (data?.getActiveDeals ?? []).filter((d) => !now || !d.endsAtTime || new Date(d.endsAtTime).getTime() > now)
   if (!deals.length) return null
   return (
-    <section id="deals" className="border-border/60 scroll-mt-20 border-b py-20 sm:py-24">
+    <section id="deals" className="border-border/60 scroll-mt-20 border-b py-10 sm:py-14">
       <div className={siteContainer}>
         <SectionLabel>{"// offers"}</SectionLabel>
         <SectionTitle>Deals running now.</SectionTitle>

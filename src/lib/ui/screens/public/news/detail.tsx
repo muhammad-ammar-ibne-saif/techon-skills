@@ -1,44 +1,31 @@
-"use client"
+import { ArrowRightIcon } from "lucide-react"
 
-import { useQuery } from "@apollo/client/react"
-
-import { cn, formatDateLong } from "@/lib/helpers"
-import { GET_NEWS_POST } from "@/lib/graphql"
-import { siteContainer } from "@/lib/ui/useable-components/site-chrome/ui"
+import { formatDateLong } from "@/lib/helpers"
+import type { SeoNews } from "@/lib/seo/server-api"
 import { PostLayout, PostNotFound } from "@/lib/ui/useable-components/site-chrome/post-layout"
+import { siteButton } from "@/lib/ui/useable-components/site-chrome/ui"
 import { CONFIG } from "@/utils/constants/config"
 
 const NEWS = CONFIG.ROUTES.PUBLIC.NEWS
 
-export const PublicNewsDetailScreen = ({ id }: { id: string }) => {
-  const { data, loading, error } = useQuery<{
-    getNewsPost: { id: string; title: string; description: string; createdAt: string; updatedAt: string } | null
-  }>(GET_NEWS_POST, { variables: { id } })
-  const post = data?.getNewsPost
-
-  if (loading) {
-    return <div className={cn(siteContainer, "text-muted-foreground py-24 font-mono text-xs")}>loading…</div>
-  }
-
-  if (error || !post) {
-    return (
-      <PostNotFound
-        title="Post not found"
-        text="This news post may have been removed or the link is incorrect."
-        backHref={NEWS}
-        backLabel="Back to news"
-      />
-    )
-  }
-
+export const PublicNewsDetailScreen = ({ post }: { post: SeoNews | null }) => {
+  if (!post)
+    return <PostNotFound title="Post not found" text="This news post may have been removed or the link is incorrect." backHref={NEWS} backLabel="Back to news" />
+  const outside = post.link?.href.startsWith("http")
   return (
-    <PostLayout
-      backHref={NEWS}
-      backLabel="all news"
-      meta={["news", post.createdAt && formatDateLong(post.createdAt)].filter(Boolean).join(" · ")}
-      title={post.title}
-    >
-      <p className="text-foreground/90 whitespace-pre-wrap text-[17px] leading-8">{post.description}</p>
+    <PostLayout backHref={NEWS} backLabel="All news" meta={[post.tag ?? "News", formatDateLong(post.createdAt, { locale: "en-GB", timeZone: "Asia/Karachi" })].join(", ")} title={post.title}>
+      <div className="space-y-5 text-lg leading-relaxed">
+        {post.description.split(/\n{2,}/).map((p, i) => (
+          <p key={i} className="whitespace-pre-line">
+            {p}
+          </p>
+        ))}
+      </div>
+      {post.link && (
+        <a href={post.link.href} {...(outside ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${siteButton.primary} mt-9 min-h-11`}>
+          {post.link.label} <ArrowRightIcon className="size-4" aria-hidden />
+        </a>
+      )}
     </PostLayout>
   )
 }

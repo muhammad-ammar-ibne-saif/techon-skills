@@ -12,11 +12,6 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   CheckIcon,
-  LayoutGridIcon,
-  BanknoteIcon,
-  CpuIcon,
-  FileImageIcon,
-  ListChecksIcon,
   ArrowUpIcon,
   ArrowDownIcon,
 } from "lucide-react"
@@ -30,6 +25,9 @@ import { GET_COURSES, GET_COURSE, DELETE_COURSE, CREATE_COURSE, UPDATE_COURSE, R
 import { ImageUpload } from "@/lib/ui/useable-components/image-upload"
 import { ConfirmDialog } from "@/lib/ui/useable-components/confirm-dialog"
 import { cn } from "@/lib/helpers"
+import { COURSE_PAGES } from "@/utils/constants/course-pages"
+import type { ICoursePage } from "@/utils/interfaces"
+import { EMPTY_PAGE, isPageEmpty, PlanStep, ProjectsStep, QuestionsStep } from "./page-content"
 
 type CourseRow = {
   id: string
@@ -47,11 +45,14 @@ type TechnologyItem = { label: string; description: string; logo: string }
 type ArticleFeatureItem = { name: string; description: string; image: string }
 
 const STEPS = [
-  { id: 1, label: "Basics", description: "Title, slug, subtitle", icon: LayoutGridIcon },
-  { id: 2, label: "Pricing & duration", description: "Fees and hero", icon: BanknoteIcon },
-  { id: 3, label: "Technologies", description: "Tools & logos", icon: CpuIcon },
-  { id: 4, label: "Article features", description: "Highlights", icon: FileImageIcon },
-  { id: 5, label: "Review", description: "Confirm & create", icon: ListChecksIcon },
+  { id: 1, label: "Basics" },
+  { id: 2, label: "Fee and length" },
+  { id: 3, label: "Tools" },
+  { id: 4, label: "What students build" },
+  { id: 5, label: "Course plan" },
+  { id: 6, label: "Who it's for and questions" },
+  { id: 7, label: "Extra highlights (optional)" },
+  { id: 8, label: "Review" },
 ] as const
 
 const TOTAL_STEPS = STEPS.length
@@ -65,6 +66,18 @@ function slugify(text: string): string {
 
 const defaultTech: TechnologyItem = { label: "", description: "", logo: "" }
 const defaultArticle: ArticleFeatureItem = { name: "", description: "", image: "" }
+
+/** A copy without GraphQL's own fields, which the API refuses in a form. */
+const plainPage = (p: ICoursePage): ICoursePage => ({
+  outcome: p.outcome,
+  intro: p.intro,
+  projects: p.projects.map(({ title, description, art }) => ({ title, description, art })),
+  modules: p.modules.map(({ title, topics, project }) => ({ title, topics: [...topics], project })),
+  audience: [...p.audience],
+  requirements: [...p.requirements],
+  faqs: p.faqs.map(({ question, answer }) => ({ question, answer })),
+  finalIdeas: [...p.finalIdeas],
+})
 
 const initialForm = {
   title: "",
@@ -81,6 +94,7 @@ const initialForm = {
   freeLabel: "",
   technologies: [] as TechnologyItem[],
   articleFeatures: [] as ArticleFeatureItem[],
+  page: EMPTY_PAGE,
 }
 
 export const AdminCoursesScreen = () => {
@@ -118,6 +132,7 @@ export const AdminCoursesScreen = () => {
       freeLabel?: string
       technologies: TechnologyItem[]
       articleFeatures: ArticleFeatureItem[]
+      page: ICoursePage | null
     } | null
   }>(GET_COURSE)
 
@@ -157,8 +172,9 @@ export const AdminCoursesScreen = () => {
       currency: c.currency,
       isFree: c.isFree ?? false,
       freeLabel: c.isFree ? c.freeLabel ?? "" : "",
-      technologies: c.technologies?.length ? c.technologies.map((t) => ({ ...t })) : [{ ...defaultTech }],
-      articleFeatures: c.articleFeatures?.length ? c.articleFeatures.map((a) => ({ ...a })) : [{ ...defaultArticle }],
+      technologies: c.technologies?.length ? c.technologies.map(({ label, description, logo }) => ({ label, description, logo })) : [],
+      articleFeatures: c.articleFeatures?.length ? c.articleFeatures.map(({ name, description, image }) => ({ name, description, image })) : [],
+      page: plainPage(c.page ?? COURSE_PAGES[c.slug] ?? EMPTY_PAGE),
     })
     setStep(1)
   }
@@ -191,6 +207,8 @@ export const AdminCoursesScreen = () => {
   const setTitle = (title: string) => {
     setForm((f) => ({ ...f, title, slug: f.slug || slugify(title) }))
   }
+  const setPage = (page: ICoursePage) => setForm((f) => ({ ...f, page }))
+  const suggested = COURSE_PAGES[form.slug.trim()]
   const setSlug = (slug: string) => setForm((f) => ({ ...f, slug }))
 
   const addTechnology = () => setForm((f) => ({ ...f, technologies: [...f.technologies, { ...defaultTech }] }))
@@ -214,13 +232,13 @@ export const AdminCoursesScreen = () => {
   const canNext = () => {
     if (step === 1) return form.title.trim() && form.slug.trim() && form.subtitle.trim() && form.subDescription.trim()
     if (step === 2) return form.heroDescription.trim() && form.courseDurationInMonths > 0 && form.totalFee >= 0
-    if (step === 3) return form.technologies.length > 0 && form.technologies.every((t, i) => t.label.trim() && t.description.trim() && (t.logo.trim() || techLogoFiles[i]))
-    if (step === 4) return form.articleFeatures.length > 0 && form.articleFeatures.every((a, i) => a.name.trim() && a.description.trim() && (a.image.trim() || articleImageFiles[i]))
+    if (step === 3) return form.technologies.every((t) => t.label.trim() && t.description.trim())
+    if (step === 7) return form.articleFeatures.every((a) => a.name.trim() && a.description.trim())
     return true
   }
 
   const handleCreate = async () => {
-    if (!canNext() && step < 5) return
+    if (!canNext()) return
     const techPayload: { label: string; description: string; logo: string }[] = []
     for (let i = 0; i < form.technologies.length; i++) {
       const t = form.technologies[i]
@@ -258,6 +276,7 @@ export const AdminCoursesScreen = () => {
       freeLabel: form.isFree ? form.freeLabel.trim() : "",
       technologies: techPayload,
       articleFeatures: articlePayload,
+      page: form.page,
     }
     if (editingId) {
       updateCourse({ variables: { input: { id: editingId, ...input } } })
@@ -374,7 +393,7 @@ export const AdminCoursesScreen = () => {
       <DialogPrimitive.Root open={addOpen} onOpenChange={(open) => { if (!open) { setAddOpen(false); setEditingId(null); resetForm(); } }}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:fade-out-0" />
-          <DialogPrimitive.Content className="fixed left-1/2 top-1/2 z-50 w-[min(36rem,calc(100vw-2rem))] max-h-[90vh] -translate-x-1/2 -translate-y-1/2 flex flex-col rounded-3xl border bg-background shadow-xl overflow-hidden">
+          <DialogPrimitive.Content className="fixed left-1/2 top-1/2 z-50 w-[min(46rem,calc(100vw-2rem))] max-h-[90vh] -translate-x-1/2 -translate-y-1/2 flex flex-col rounded-3xl border bg-background shadow-xl overflow-hidden">
             <div className="shrink-0 border-b px-6 py-4">
               <DialogPrimitive.Title className="text-lg font-semibold">{editingId ? "Edit course" : "Add new course"}</DialogPrimitive.Title>
               <p className="text-muted-foreground text-sm mt-0.5">Step {step} of {TOTAL_STEPS}: {STEPS[step - 1].label}</p>
@@ -383,6 +402,8 @@ export const AdminCoursesScreen = () => {
                   <button
                     key={s.id}
                     type="button"
+                    title={s.label}
+                    aria-label={`Step ${s.id}: ${s.label}`}
                     onClick={() => setStep(s.id)}
                     className={cn(
                       "flex-1 rounded-lg py-2 text-xs font-medium transition-colors",
@@ -478,7 +499,7 @@ export const AdminCoursesScreen = () => {
               )}
               {step === 3 && (
                 <>
-                  <p className="text-muted-foreground text-sm">Technologies shown on the course detail page (label, description, logo).</p>
+                  <p className="text-muted-foreground text-sm">Tools students use in this course. The logo is optional.</p>
                   {form.technologies.map((t, i) => (
                     <div key={i} className="rounded-xl border p-4 space-y-2">
                       <div className="flex justify-between items-center">
@@ -505,7 +526,29 @@ export const AdminCoursesScreen = () => {
               )}
               {step === 4 && (
                 <>
-                  <p className="text-muted-foreground text-sm">Article/feature highlights (name, description, image).</p>
+                  {suggested && !editingId && isPageEmpty(form.page) && (
+                    <div className="bg-muted-surface flex flex-wrap items-center justify-between gap-3 rounded-xl p-4 text-sm">
+                      <span>We have starting content for this course.</span>
+                      <Button type="button" variant="outline" size="sm" onClick={() => setPage(plainPage(suggested))}>
+                        Use it
+                      </Button>
+                    </div>
+                  )}
+                  {suggested && editingId && c && !c.page && (
+                    <p className="bg-muted-surface rounded-xl p-4 text-sm">
+                      This content was written for you and isn&apos;t saved yet. Check it, change anything that&apos;s wrong, then save the course to keep it.
+                    </p>
+                  )}
+                  <ProjectsStep page={form.page} onChange={setPage} />
+                </>
+              )}
+              {step === 5 && <PlanStep page={form.page} onChange={setPage} />}
+              {step === 6 && <QuestionsStep page={form.page} onChange={setPage} />}
+              {step === 7 && (
+                <>
+                  <p className="text-muted-foreground text-sm">
+                    You can skip this. Highlights only show on the website when a course has no projects.
+                  </p>
                   {form.articleFeatures.map((a, i) => (
                     <div key={i} className="rounded-xl border p-4 space-y-2">
                       <div className="flex justify-between items-center">
@@ -530,7 +573,7 @@ export const AdminCoursesScreen = () => {
                   </Button>
                 </>
               )}
-              {step === 5 && (
+              {step === 8 && (
                 <div className="space-y-3 text-sm">
                   <p className="font-medium">{form.title || "—"}</p>
                   <p className="text-muted-foreground">Slug: <span className="font-mono">{form.slug || "—"}</span></p>
@@ -541,7 +584,7 @@ export const AdminCoursesScreen = () => {
                       : `${form.currency} ${form.totalFee?.toLocaleString()} total (full or 2 installments)`}{" "}
                     · {form.courseDurationInMonths} months
                   </p>
-                  <p className="text-muted-foreground">{form.technologies.length} technologies · {form.articleFeatures.length} article features</p>
+                  <p className="text-muted-foreground">{form.technologies.length} tools · {form.page.projects.length} projects · {form.page.modules.length} parts in the plan · {form.page.faqs.length} questions</p>
                 </div>
               )}
             </div>

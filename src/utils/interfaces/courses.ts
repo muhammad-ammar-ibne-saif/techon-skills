@@ -84,3 +84,23 @@ export type IContactFormCourse = Pick<ICourse, "slug" | "title"> & {
   /** Admin list: name of the picked batch. */
   batchName?: string | null
 }
+
+/** A project students build in a course. `art` picks the drawing (see project-art.tsx). */
+export interface ICoursePageProject {
+  title: string
+  description: string
+  art: string
+}
+
+/** Extra content of a public course page. Every part may be empty. */
+export interface ICoursePage {
+  outcome: string
+  intro: string
+  projects: ICoursePageProject[]
+  modules: { title: string; topics: string[]; project: string }[]
+  audience: string[]
+  requirements: string[]
+  faqs: { question: string; answer: string }[]
+  /** Examples of final projects a student could propose. */
+  finalIdeas: string[]
+}

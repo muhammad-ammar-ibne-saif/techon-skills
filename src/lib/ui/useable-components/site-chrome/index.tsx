@@ -121,7 +121,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const { courses } = useCourses()
-  const linkCls = "font-mono text-[11px] text-white/55 transition-colors hover:text-white"
+  const linkCls = "text-white/70 transition-colors hover:text-white"
   const groups: {
     word: string
     accent?: boolean
@@ -130,7 +130,7 @@ export function SiteFooter() {
     {
       word: "Learn.",
       links: [
-        ...courses.slice(0, 4).map((c) => ({
+        ...courses.slice(0, 3).map((c) => ({
           label: c.title,
           href: `${ROUTES.COURSES}/${c.slug}`,
         })),
@@ -161,9 +161,9 @@ export function SiteFooter() {
   ]
   return (
     <footer className="bg-[#0d0d14] text-white">
-      <div className={cn(siteContainer, "pt-16 pb-8")}>
+      <div className={cn(siteContainer, "pt-12 pb-8")}>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xs text-2xl font-semibold leading-tight tracking-tight">
+          <p className="text-2xl font-semibold leading-tight tracking-tight text-balance">
             Not sure which course fits you?
           </p>
           <a
@@ -176,20 +176,20 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <div className="mt-16 space-y-2">
+        <div className="mt-10 space-y-6 lg:space-y-2">
           {groups.map((g) => (
-            <div key={g.word} className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <div key={g.word} className="grid gap-3 lg:grid-cols-[1fr_30rem] lg:items-center">
               <div
                 className={cn(
-                  "text-[clamp(4rem,13vw,9.5rem)] font-bold leading-[0.95] tracking-[-0.06em]",
+                  "text-[clamp(3.5rem,11vw,8rem)] font-bold leading-[0.95] tracking-[-0.06em]",
                   g.accent && "text-[#7b78ff]"
                 )}
               >
                 {g.word}
               </div>
-              <nav className="flex flex-wrap gap-x-6 gap-y-1 pb-4" aria-label={g.word}>
+              <nav className="grid grid-cols-2 gap-x-8" aria-label={g.word}>
                 {g.links.map((l) => (
-                  <Link key={l.href} href={l.href} className={linkCls}>
+                  <Link key={l.href} href={l.href} className={cn(linkCls, "py-1.5 text-sm leading-snug")}>
                     {l.label}
                   </Link>
                 ))}
@@ -201,7 +201,7 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <BrandMark className="size-10 shrink-0" title="TechOn Skills" />
-            <p className="font-mono text-[10px] leading-relaxed text-white/45">
+            <p className="text-xs leading-relaxed text-white/70">
               © {new Date().getFullYear()} TechOn Skills · Cloudrika Technologies, Lahore ·{" "}
               <a href={SITE_PHONE_TEL_HREF} className="hover:text-white">
                 {SITE_PHONE_DISPLAY}
@@ -219,7 +219,7 @@ export function SiteFooter() {
               { label: "Privacy", href: ROUTES.PRIVACY_POLICY },
               { label: "Refunds", href: ROUTES.REFUND_POLICY },
             ].map((l) => (
-              <Link key={l.href} href={l.href} className={cn(linkCls, "text-[10px]")}>
+              <Link key={l.href} href={l.href} className={cn(linkCls, "py-1 text-xs")}>
                 {l.label}
               </Link>
             ))}

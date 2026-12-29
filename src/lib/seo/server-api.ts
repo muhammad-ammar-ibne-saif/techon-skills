@@ -1,5 +1,9 @@
 import type { PublicData } from "@/lib/providers/public-data"
 import type { IApiCourse } from "@/lib/helpers/course"
+import { SITE_ARTICLES, type SiteArticle } from "@/utils/constants/articles"
+import { COURSE_PAGES } from "@/utils/constants/course-pages"
+import { SITE_NEWS } from "@/utils/constants/news"
+import type { ICoursePage } from "@/utils/interfaces"
 
 const GRAPHQL_URL = process.env.NEXT_PUBLIC_BACKEND_GRAPHQL_URL || "http://localhost:8080/graphql-techonskills"
 
@@ -43,11 +47,13 @@ export type SeoCourse = {
   totalNumberOfInstallments: number
   currency: string
   isFree?: boolean
-  technologies: { label: string }[]
+  freeLabel?: string
+  technologies: { label: string; description: string; logo: string }[]
+  articleFeatures: { name: string; description: string; image: string }[]
   updatedAt?: string
 }
 
-const COURSE_FIELDS = `id slug title subtitle heroDescription subDescription courseDurationInMonths feePerMonth totalFee totalNumberOfInstallments currency isFree technologies { label } updatedAt`
+const COURSE_FIELDS = `id slug title subtitle heroDescription subDescription courseDurationInMonths feePerMonth totalFee totalNumberOfInstallments currency isFree freeLabel technologies { label description logo } articleFeatures { name description image } updatedAt`
 
 export async function getSeoCourses(): Promise<SeoCourse[]> {
   const data = await serverGql<{ getCourses: SeoCourse[] }>(`query SeoCourses { getCourses { ${COURSE_FIELDS} } }`)
@@ -58,9 +64,23 @@ export async function getSeoCourses(): Promise<SeoCourse[]> {
 export async function getSeoCourse(slug: string): Promise<SeoCourse | null | undefined> {
   const data = await serverGql<{ getCourseBySlug: SeoCourse | null }>(
     `query SeoCourse($slug: String!) { getCourseBySlug(slug: $slug) { ${COURSE_FIELDS} } }`,
-    { slug }
+    { slug },
+    60 // admin edits show within a minute
   )
   return data ? data.getCourseBySlug : undefined
+}
+
+/**
+ * The extra content of a course page: what an admin saved, or else our starting content for that course.
+ * Asked for separately, so course pages keep working with an API that doesn't have it yet.
+ */
+export async function getCoursePage(slug: string): Promise<ICoursePage | null> {
+  const data = await serverGql<{ getCourseBySlug: { page: ICoursePage | null } | null }>(
+    `query CoursePage($slug: String!) { getCourseBySlug(slug: $slug) { page { outcome intro projects { title description art } modules { title topics project } audience requirements faqs { question answer } finalIdeas } } }`,
+    { slug },
+    60 // admin edits show within a minute
+  )
+  return data?.getCourseBySlug?.page ?? COURSE_PAGES[slug] ?? null
 }
 
 /** Courses and the number of open jobs for the public pages. */
@@ -182,23 +202,68 @@ export type SeoArticle = {
   updatedAt: string
   metaTitle: string
   metaDescription: string
+  /** Only on a single article. */
+  content?: string
+  /** Only on articles that ship with the site. */
+  topic?: string
+  art?: string
+  course?: { slug: string; label: string }
+  minutes?: number
 }
+
+const readingMinutes = (html: string) => Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).length / 200))
+
+const fromSite = (a: SiteArticle, full = false): SeoArticle => ({
+  slug: a.slug,
+  title: a.title,
+  excerpt: a.excerpt,
+  coverImage: "",
+  authorName: "",
+  publishedAt: a.publishedAt,
+  updatedAt: a.publishedAt,
+  metaTitle: "",
+  metaDescription: "",
+  topic: a.topic,
+  art: a.art,
+  course: a.course,
+  minutes: readingMinutes(a.content),
+  ...(full ? { content: a.content } : {}),
+})
+
+const newestFirst = (a?: string | null, b?: string | null) => (b ?? "").localeCompare(a ?? "")
+
+/** Articles from the admin panel together with ours, newest first. Same slug: the admin's one wins. */
 
 export async function getSeoArticles(): Promise<SeoArticle[]> {
   const data = await serverGql<{ getArticles: SeoArticle[] }>(
     `query SeoArticles { getArticles(publishedOnly: true) { slug title excerpt coverImage authorName publishedAt updatedAt metaTitle metaDescription } }`
   )
-  return data?.getArticles ?? []
+  const own = data?.getArticles ?? []
+  const ours = SITE_ARTICLES.filter((a) => !own.some((o) => o.slug === a.slug)).map((a) => fromSite(a))
+  return [...own, ...ours].sort((a, b) => newestFirst(a.publishedAt, b.publishedAt))
 }
 
-export type SeoNews = { id: string; title: string; description: string; createdAt: string; updatedAt: string }
+export type SeoNews = {
+  id: string
+  title: string
+  description: string
+  createdAt: string
+  updatedAt: string
+  /** Only on posts that ship with the site. */
+  tag?: string
+  link?: { href: string; label: string }
+}
+
+const siteNews: SeoNews[] = SITE_NEWS.map(({ publishedAt, ...n }) => ({ ...n, createdAt: publishedAt, updatedAt: publishedAt }))
 
 export async function getSeoNewsList(): Promise<SeoNews[]> {
   const data = await serverGql<{ getNewsPosts: SeoNews[] }>(`query SeoNewsList { getNewsPosts { id title description createdAt updatedAt } }`)
-  return data?.getNewsPosts ?? []
+  return [...(data?.getNewsPosts ?? []), ...siteNews].sort((a, b) => newestFirst(a.createdAt, b.createdAt))
 }
 
 export async function getSeoNews(id: string): Promise<SeoNews | null> {
+  const ours = siteNews.find((n) => n.id === id)
+  if (ours) return ours
   if (!/^[a-f0-9]{24}$/i.test(id)) return null
   const data = await serverGql<{ getNewsPost: SeoNews | null }>(
     `query SeoNews($id: ID!) { getNewsPost(id: $id) { id title description createdAt updatedAt } }`,
@@ -247,9 +312,12 @@ export async function getSeoCourseReviews(slug: string): Promise<SeoCourseReview
 
 export async function getSeoArticle(slug: string): Promise<SeoArticle | null> {
   const data = await serverGql<{ getArticleBySlug: SeoArticle | null }>(
-    `query SeoArticle($slug: String!) { getArticleBySlug(slug: $slug) { slug title excerpt coverImage authorName publishedAt updatedAt metaTitle metaDescription } }`,
+    `query SeoArticle($slug: String!) { getArticleBySlug(slug: $slug) { slug title excerpt content coverImage authorName publishedAt updatedAt metaTitle metaDescription } }`,
     { slug },
     60
   )
-  return data?.getArticleBySlug ?? null
+  const own = data?.getArticleBySlug
+  if (own) return { ...own, minutes: readingMinutes(own.content ?? "") }
+  const ours = SITE_ARTICLES.find((a) => a.slug === slug)
+  return ours ? fromSite(ours, true) : null
 }

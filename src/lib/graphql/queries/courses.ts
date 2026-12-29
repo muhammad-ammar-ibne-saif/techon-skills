@@ -56,6 +56,16 @@ export const GET_COURSE = gql`
                 description
                 image
             }
+            page {
+                outcome
+                intro
+                projects { title description art }
+                modules { title topics project }
+                audience
+                requirements
+                faqs { question answer }
+                finalIdeas
+            }
         }
     }
 `;

@@ -38,7 +38,7 @@ export default async function NewsDetailPage({ params }: Props) {
           ]}
         />
       )}
-      <PublicNewsDetailScreen id={id} />
+      <PublicNewsDetailScreen post={n} />
     </>
   )
 }
