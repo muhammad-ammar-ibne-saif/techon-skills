@@ -287,7 +287,7 @@ function Invites() {
               <p className="text-muted-foreground text-sm">
                 {inv.companyName} invited you · {timeAgo(inv.createdAt)}
               </p>
-              {inv.message && <p className="bg-muted/50 mt-2 rounded-lg p-3 text-sm whitespace-pre-line">{inv.message}</p>}
+              {inv.message && <p className="bg-muted-surface/50 mt-2 rounded-lg p-3 text-sm whitespace-pre-line">{inv.message}</p>}
             </div>
             {inv.job?.myApplication ? (
               <StatusPill status={inv.job.myApplication.status} />
@@ -384,7 +384,7 @@ function PracticeList() {
       ) : (
         items.map((p) => (
           <div key={p.id} className="bg-card flex flex-wrap items-center gap-4 rounded-xl border p-4">
-            <div className="bg-muted flex size-11 shrink-0 items-center justify-center rounded-lg">
+            <div className="bg-muted-surface flex size-11 shrink-0 items-center justify-center rounded-lg">
               <GraduationCapIcon className="size-5" />
             </div>
             <div className="min-w-0 flex-1">

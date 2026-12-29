@@ -42,7 +42,7 @@ const LEAD_STATUSES: { value: LeadStatus; label: string; className: string }[] =
   { value: "CALLED", label: "Called", className: "bg-violet-500/15 text-violet-700 dark:text-violet-400" },
   { value: "INTERESTED", label: "Interested", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
   { value: "ENROLLED", label: "Enrolled", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
-  { value: "LOST", label: "Lost", className: "bg-muted text-muted-foreground" },
+  { value: "LOST", label: "Lost", className: "bg-muted-surface text-muted-foreground" },
 ]
 const statusMeta = (s?: LeadStatus) => LEAD_STATUSES.find((x) => x.value === (s ?? "NEW")) ?? LEAD_STATUSES[0]!
 
@@ -155,7 +155,7 @@ export const AdminContactSubmissionsScreen = () => {
             }}
             className={cn(
               "rounded-full border px-3 py-1 text-sm transition-colors",
-              statusFilter === f.value ? "border-(--brand-primary) bg-(--brand-primary)/10 font-medium" : "hover:bg-muted"
+              statusFilter === f.value ? "border-(--brand-primary) bg-(--brand-primary)/10 font-medium" : "hover:bg-muted-surface"
             )}
           >
             {f.label}
@@ -411,7 +411,7 @@ function LeadSheetBody({ lead, onSaved }: { lead: IContactFormSubmission; onSave
         </SheetDescription>
       </SheetHeader>
       <div className="space-y-4 overflow-y-auto px-4">
-        {lead.message && <p className="bg-muted/50 rounded-lg p-3 text-sm whitespace-pre-line">{lead.message}</p>}
+        {lead.message && <p className="bg-muted-surface/50 rounded-lg p-3 text-sm whitespace-pre-line">{lead.message}</p>}
         <div>
           <label className="text-muted-foreground mb-1.5 block text-sm font-medium">Call back on</label>
           <div className="flex gap-2">

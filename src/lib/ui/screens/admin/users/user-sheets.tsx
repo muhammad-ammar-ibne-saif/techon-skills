@@ -626,12 +626,12 @@ export function AssignCoursesForUserSheet({
             <Input
               type="file"
               accept="image/*,application/pdf"
-              className="rounded-xl cursor-pointer text-sm file:mr-2 file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-1.5"
+              className="rounded-xl cursor-pointer text-sm file:mr-2 file:rounded-lg file:border-0 file:bg-muted-surface file:px-3 file:py-1.5"
               onChange={(e) => onPaymentFileChange(e.target.files?.[0] ?? null)}
             />
             {paymentPreviewUrl && paymentFile?.type.startsWith("image/") && (
               <div
-                className="mt-2 h-40 w-full rounded-xl border bg-muted/30 bg-contain bg-center bg-no-repeat"
+                className="mt-2 h-40 w-full rounded-xl border bg-muted-surface/30 bg-contain bg-center bg-no-repeat"
                 style={{ backgroundImage: `url(${paymentPreviewUrl})` }}
                 role="img"
                 aria-label="Payment proof preview"

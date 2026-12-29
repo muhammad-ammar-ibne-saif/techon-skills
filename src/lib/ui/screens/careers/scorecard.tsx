@@ -69,7 +69,7 @@ function ScorePicker({ value, onChange, label }: { value: number; onChange: (n: 
           onClick={() => onChange(n)}
           className={cn(
             "size-8 rounded-md border text-sm font-medium",
-            value === n ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "hover:bg-muted"
+            value === n ? "border-(--site-accent) bg-(--site-accent-fill) text-white" : "hover:bg-muted-surface"
           )}
         >
           {n}
@@ -124,7 +124,7 @@ function ScorecardForm({ iv, mine, onDone }: { iv: Interview; mine: InterviewFee
   }
 
   return (
-    <div className="bg-muted/40 mt-3 space-y-4 rounded-lg p-3">
+    <div className="bg-muted-surface/40 mt-3 space-y-4 rounded-lg p-3">
       <Group label="Overall">
         <ScorePicker value={overall} onChange={setOverall} label="Overall score" />
       </Group>
@@ -137,7 +137,7 @@ function ScorecardForm({ iv, mine, onDone }: { iv: Interview; mine: InterviewFee
               onClick={() => setRecommendation(r)}
               className={cn(
                 "rounded-full border px-3 py-1 text-sm",
-                recommendation === r ? cn("border-transparent font-medium", RECOMMENDATION_CLASS[r]) : "hover:bg-muted"
+                recommendation === r ? cn("border-transparent font-medium", RECOMMENDATION_CLASS[r]) : "hover:bg-muted-surface"
               )}
             >
               {RECOMMENDATION_LABEL[r]}

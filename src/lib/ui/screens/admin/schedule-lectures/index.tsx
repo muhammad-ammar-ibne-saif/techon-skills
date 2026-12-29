@@ -390,7 +390,7 @@ export const AdminScheduleLecturesScreen = () => {
         </CardHeader>
         <CardContent className="overflow-x-auto">
           {!loading && !error && rawRows.length > 0 && (
-            <div className="border-border bg-muted/30 mb-6 rounded-lg border p-4">
+            <div className="border-border bg-muted-surface/30 mb-6 rounded-lg border p-4">
               <div className="text-muted-foreground mb-3 flex items-center gap-2 text-sm font-medium">
                 <FilterIcon className="h-4 w-4" />
                 Filters & sorting
@@ -638,7 +638,7 @@ export const AdminScheduleLecturesScreen = () => {
                         key={d.v}
                         className={cn(
                           "flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors",
-                          checked ? "border-(--brand-primary) bg-(--brand-primary)/10" : "border-border hover:bg-muted/50",
+                          checked ? "border-(--brand-primary) bg-(--brand-primary)/10" : "border-border hover:bg-muted-surface/50",
                         )}
                       >
                         <input

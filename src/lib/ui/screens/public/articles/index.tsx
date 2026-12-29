@@ -67,7 +67,7 @@ export const PublicArticlesScreen = () => {
                       )}
                     </div>
                     {a.coverImage ? (
-                      <div className="border-border bg-muted/40 relative aspect-video overflow-hidden rounded-md border">
+                      <div className="border-border bg-muted-surface/40 relative aspect-video overflow-hidden rounded-md border">
                         <Image
                           src={getImageSrc(a.coverImage) || a.coverImage}
                           alt=""

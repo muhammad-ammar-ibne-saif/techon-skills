@@ -22,7 +22,7 @@ const STATUS: Record<string, { label: string; className: string }> = {
   PENDING: { label: "Applied · waiting for approval", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
   REWARDED: { label: "Enrolled · reward added", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
   CREDIT_UNUSED: { label: "Enrolled · we'll settle your reward", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
-  CANCELLED: { label: "Not enrolled", className: "bg-muted text-muted-foreground" },
+  CANCELLED: { label: "Not enrolled", className: "bg-muted-surface text-muted-foreground" },
 }
 
 const pkr = (n: number) => `PKR ${n.toLocaleString()}`
@@ -86,7 +86,7 @@ export const StudentReferScreen = () => {
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="bg-muted/50 break-all rounded-xl px-3 py-2 font-mono text-xs">{link}</div>
+                <div className="bg-muted-surface/50 break-all rounded-xl px-3 py-2 font-mono text-xs">{link}</div>
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm" shape="pill" onClick={() => void copy("link", link)}>
                     {copied === "link" ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />} Copy link

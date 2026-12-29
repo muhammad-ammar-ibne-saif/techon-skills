@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { useQuery } from "@apollo/client/react"
 import { ArrowRightIcon, CheckIcon, ChevronRightIcon, StarIcon } from "lucide-react"
 
 import { cn, courseFreeTag } from "@/lib/helpers"
-import { GET_PUBLIC_SITE_STATS } from "@/lib/graphql"
 import { useCourses } from "@/lib/providers/courses"
-import { usePublicData, type PublicSiteStats } from "@/lib/providers/public-data"
+import type { PublicSiteStats } from "@/lib/providers/public-data"
 import {
   FreeTag,
   SectionLabel,
@@ -22,6 +20,7 @@ import { FAQS } from "@/utils/constants/faqs"
 import { GOOGLE_RATING, GOOGLE_REVIEWS, GOOGLE_WRITE_REVIEW_URL } from "@/utils/constants/google-reviews"
 import type { ICourse } from "@/utils/interfaces"
 import { DealsSection } from "./deals"
+import { PortalTourSection } from "./portal-tour"
 
 const ROUTES = CONFIG.ROUTES.PUBLIC
 
@@ -35,9 +34,6 @@ const HOME_FAQ_QUESTIONS = [
 
 export const LandingPageScreen = () => {
   const { courses, loading: coursesLoading } = useCourses()
-  const { data: statsData } = useQuery<{ publicSiteStats: PublicSiteStats }>(GET_PUBLIC_SITE_STATS)
-  const { stats: pageStats } = usePublicData()
-  const stats = statsData?.publicSiteStats ?? pageStats
 
   return (
     <div className="w-full min-w-0">
@@ -46,7 +42,8 @@ export const LandingPageScreen = () => {
       <BuildSection />
       <TracksSection courses={courses} loading={coursesLoading} />
       <MethodSection />
-      <ResultsSection stats={stats} />
+      <PortalTourSection />
+      <ResultsSection />
       <FeesAndFaqSection />
     </div>
   )
@@ -184,7 +181,7 @@ const BUILD_ITEMS = [
 ] as const
 
 function BuildArt({ kind }: { kind: (typeof BUILD_ITEMS)[number]["art"] }) {
-  const frame = "border-border bg-muted/40 relative h-28 overflow-hidden rounded-md border"
+  const frame = "border-border bg-muted-surface/40 relative h-28 overflow-hidden rounded-md border"
   if (kind === "browser")
     return (
       <div className={frame}>
@@ -450,17 +447,12 @@ export function statCells(stats: PublicSiteStats) {
   ]
 }
 
-function ResultsSection({ stats }: { stats: PublicSiteStats | null }) {
+function ResultsSection() {
   return (
     <section id="results" className="scroll-mt-20 py-20 sm:py-24">
       <div className={siteContainer}>
-        <SectionLabel>{"// 004 results"}</SectionLabel>
+        <SectionLabel>{"// 005 reviews"}</SectionLabel>
         <SectionTitle>Proof, not promises.</SectionTitle>
-        {stats && (
-          <div className="mt-10">
-            <StatGrid cells={statCells(stats)} />
-          </div>
-        )}
         <GoogleReviews />
       </div>
     </section>
@@ -601,7 +593,7 @@ function FeesAndFaqSection() {
     <section id="fees" className="scroll-mt-20 py-20 sm:py-24">
       <div className={cn(siteContainer, "grid gap-14 lg:grid-cols-2 lg:gap-16")}>
         <div>
-          <SectionLabel>{"// 005 enrollment"}</SectionLabel>
+          <SectionLabel>{"// 006 enrollment"}</SectionLabel>
           <SectionTitle>Simple to start.</SectionTitle>
           <p className="text-muted-foreground mt-4 max-w-md text-sm leading-relaxed">
             Choose a course, pay the fee and upload your receipt. Your account is activated as soon as we confirm your
@@ -620,7 +612,7 @@ function FeesAndFaqSection() {
           </Link>
         </div>
         <div id="faq" className="scroll-mt-20">
-          <SectionLabel>{"// 006 faq"}</SectionLabel>
+          <SectionLabel>{"// 007 faq"}</SectionLabel>
           <div className="mt-6 lg:mt-[4.6rem]">
             <FaqList items={faqs} />
             <Link

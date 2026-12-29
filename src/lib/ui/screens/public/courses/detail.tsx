@@ -212,7 +212,7 @@ export const PublicCourseDetailScreen = ({ slug }: { slug: string }) => {
             <div className="mt-12 space-y-14">
               {course.articleFeatures.map((feature, idx) => (
                 <div key={feature.name} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                  <div className={cn("border-border bg-muted/40 overflow-hidden rounded-lg border", idx % 2 === 1 && "lg:order-2")}>
+                  <div className={cn("border-border bg-muted-surface/40 overflow-hidden rounded-lg border", idx % 2 === 1 && "lg:order-2")}>
                     <Image
                       src={getImageSrc(feature.image) || feature.image}
                       alt=""
@@ -256,7 +256,7 @@ export const PublicCourseDetailScreen = ({ slug }: { slug: string }) => {
                       unoptimized={isBackendImageUrl(t.logo)}
                     />
                   ) : (
-                    <span className="bg-muted size-9 shrink-0 rounded" />
+                    <span className="bg-muted-surface size-9 shrink-0 rounded" />
                   )}
                   <div className="min-w-0">
                     <div className="text-sm font-semibold">{t.label}</div>

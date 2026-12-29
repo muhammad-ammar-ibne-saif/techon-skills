@@ -400,7 +400,7 @@ function SocialLinks({ items }: { items: { href: string; label: string; icon: ty
           href={i.href}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="hover:bg-muted inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm"
+          className="hover:bg-muted-surface inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm"
         >
           <i.icon className="size-4" /> {i.label}
         </a>
@@ -503,7 +503,7 @@ export function PortfolioView({ p }: { p: Portfolio }) {
   return (
     <div className="space-y-10">
       <header className="flex flex-wrap items-center gap-5">
-        <div className="bg-muted size-24 shrink-0 overflow-hidden rounded-full border">
+        <div className="bg-muted-surface size-24 shrink-0 overflow-hidden rounded-full border">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatar && <img src={avatar} alt={p.fullName} className="size-full object-cover" />}
         </div>

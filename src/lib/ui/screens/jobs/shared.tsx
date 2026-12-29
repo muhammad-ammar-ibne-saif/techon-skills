@@ -127,7 +127,7 @@ export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {
 }
 export const APPLICATION_STATUS_CLASS: Record<ApplicationStatus, string> = {
   SUBMITTED: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  VIEWED: "bg-muted text-muted-foreground",
+  VIEWED: "bg-muted-surface text-muted-foreground",
   SHORTLISTED: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   INTERVIEW: "bg-violet-500/15 text-violet-700 dark:text-violet-400",
   OFFER: "bg-teal-500/15 text-teal-700 dark:text-teal-400",
@@ -176,7 +176,7 @@ export const companyPath = (slug: string) => `${CONFIG.ROUTES.PUBLIC.COMPANIES}/
 /* ------------------------------------------------------------------ small pieces */
 
 export function Pill({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={cn("bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium", className)}>{children}</span>
+  return <span className={cn("bg-muted-surface text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium", className)}>{children}</span>
 }
 
 export function PartnerBadge({ className }: { className?: string }) {
@@ -200,7 +200,7 @@ export function StatusPill({ status }: { status: ApplicationStatus }) {
 export function CompanyLogo({ src, name, className }: { src?: string | null; name: string; className?: string }) {
   const url = getImageSrc(src)
   return (
-    <div className={cn("bg-muted flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border", className)}>
+    <div className={cn("bg-muted-surface flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border", className)}>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={url} alt={`${name} logo`} className="size-full object-contain" />

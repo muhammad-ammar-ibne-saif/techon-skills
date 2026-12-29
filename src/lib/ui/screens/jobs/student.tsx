@@ -189,7 +189,7 @@ function PortfolioEditor({ initial }: { initial: Portfolio }) {
           </Button>
         </div>
       </div>
-      <p className="bg-muted/50 rounded-lg px-3 py-2 font-mono text-sm break-all">{link}</p>
+      <p className="bg-muted-surface/50 rounded-lg px-3 py-2 font-mono text-sm break-all">{link}</p>
 
       {preview ? (
         <div className="bg-card rounded-xl border p-6">

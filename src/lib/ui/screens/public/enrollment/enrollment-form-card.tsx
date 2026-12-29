@@ -78,7 +78,7 @@ function PaymentPlanOptions({
           key={o.value}
           className={cn(
             "flex cursor-pointer flex-col gap-0.5 rounded-xl border px-3 py-2.5 text-sm transition-colors",
-            value === o.value ? "border-(--brand-primary) bg-(--brand-primary)/10" : "border-border hover:bg-muted/40"
+            value === o.value ? "border-(--brand-primary) bg-(--brand-primary)/10" : "border-border hover:bg-muted-surface/40"
           )}
         >
           <span className="flex items-center gap-2 font-medium">
@@ -197,7 +197,7 @@ export function EnrollmentFormCard({
 
   const softInput = (invalid: boolean) =>
     cn(
-      "rounded-xl border-border bg-muted/40 transition-colors focus-within:bg-background dark:bg-muted/25",
+      "rounded-xl border-border bg-muted-surface/40 transition-colors focus-within:bg-background dark:bg-muted-surface/25",
       invalid && "border-destructive"
     )
   const pageInput = (invalid: boolean) => cn(invalid && "border-destructive")
@@ -261,7 +261,7 @@ export function EnrollmentFormCard({
   }
 
   const phoneWrap = softSurface
-    ? "[&_select]:rounded-l-xl [&_input]:rounded-r-xl [&_select]:border-border [&_input]:border-border [&_select]:bg-muted/40 [&_input]:bg-muted/40 dark:[&_select]:bg-muted/25 dark:[&_input]:bg-muted/25"
+    ? "[&_select]:rounded-l-xl [&_input]:rounded-r-xl [&_select]:border-border [&_input]:border-border [&_select]:bg-muted-surface/40 [&_input]:bg-muted-surface/40 dark:[&_select]:bg-muted-surface/25 dark:[&_input]:bg-muted-surface/25"
     : undefined
 
   const fileInputClass =
@@ -416,7 +416,7 @@ export function EnrollmentFormCard({
                 email={values.email}
                 applied={code}
                 onApplied={setCode}
-                inputClassName={softSurface ? "rounded-xl border-border bg-muted/40 dark:bg-muted/25" : undefined}
+                inputClassName={softSurface ? "rounded-xl border-border bg-muted-surface/40 dark:bg-muted-surface/25" : undefined}
               />
             </div>
             <ContactCourseFeesSummary
@@ -453,7 +453,7 @@ export function EnrollmentFormCard({
             placeholder="Message (optional context)"
             className={
               softSurface
-                ? "min-h-40 rounded-xl border-border bg-muted/40 transition-colors focus:bg-background dark:bg-muted/25"
+                ? "min-h-40 rounded-xl border-border bg-muted-surface/40 transition-colors focus:bg-background dark:bg-muted-surface/25"
                 : "min-h-44"
             }
             name="message"

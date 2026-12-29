@@ -122,7 +122,7 @@ export function PractiseButton({ jobId, className }: { jobId: string; className?
       onClick={() => void go()}
       disabled={loading}
       className={cn(
-        "hover:bg-muted inline-flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-medium disabled:opacity-60",
+        "hover:bg-muted-surface inline-flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-medium disabled:opacity-60",
         className
       )}
     >

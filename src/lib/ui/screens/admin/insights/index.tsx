@@ -49,7 +49,7 @@ function FollowUpForm({ student, onDone }: { student: AtRiskStudent; onDone: () 
   })
   return (
     <form
-      className="bg-muted/40 mt-3 space-y-2 rounded-lg p-3"
+      className="bg-muted-surface/40 mt-3 space-y-2 rounded-lg p-3"
       onSubmit={(e) => {
         e.preventDefault()
         if (!note.trim()) return
@@ -99,7 +99,7 @@ const FLAG_CLASS: Record<RiskFlag, string> = {
   MISSED_ASSIGNMENTS: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   UNWATCHED_RECORDINGS: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
   OVERDUE_FEE: "bg-violet-500/15 text-violet-700 dark:text-violet-400",
-  INACTIVE: "bg-muted text-muted-foreground",
+  INACTIVE: "bg-muted-surface text-muted-foreground",
 }
 
 const selectClass = "border-input bg-background h-9 rounded-md border px-3 text-sm"
@@ -324,7 +324,7 @@ type CourseReport = { courseId: string; courseTitle: string; students: number; r
 
 function Bar({ percent, className }: { percent: number; className: string }) {
   return (
-    <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
+    <div className="bg-muted-surface h-1.5 w-full overflow-hidden rounded-full">
       <div className={cn("h-full rounded-full", className)} style={{ width: `${Math.max(0, Math.min(100, percent))}%` }} />
     </div>
   )
@@ -414,7 +414,7 @@ export function AdminReportsScreen() {
         ) : (
           <div className="overflow-x-auto rounded-xl border">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-muted/40 border-b">
+              <thead className="bg-muted-surface/40 border-b">
                 <tr>
                   <th className="p-3 font-medium">Batch</th>
                   <th className="p-3 font-medium">Students</th>

@@ -57,7 +57,7 @@ export const PublicArticleDetailScreen = ({ slug }: { slug: string }) => {
   return (
     <PostLayout backHref={ARTICLES} backLabel="all articles" meta={meta} title={article.title} intro={article.excerpt || undefined}>
       {article.coverImage && (
-        <div className="border-border bg-muted/40 relative mb-10 aspect-video w-full overflow-hidden rounded-lg border">
+        <div className="border-border bg-muted-surface/40 relative mb-10 aspect-video w-full overflow-hidden rounded-lg border">
           <Image
             src={getImageSrc(article.coverImage) || article.coverImage}
             alt=""

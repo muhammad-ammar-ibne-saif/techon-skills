@@ -51,7 +51,7 @@ const STATUS_CLASS: Record<InterviewStatus, string> = {
   SCHEDULED: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   ACCEPTED: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
   DECLINED: "bg-rose-500/15 text-rose-700 dark:text-rose-400",
-  CANCELLED: "bg-muted text-muted-foreground",
+  CANCELLED: "bg-muted-surface text-muted-foreground",
 }
 
 export function formatWhen(iso: string, minutes?: number) {
@@ -259,7 +259,7 @@ function Details({ iv }: { iv: Interview }) {
           </a>
         </p>
       )}
-      {iv.note && <p className="bg-muted/50 text-foreground rounded-lg p-3 whitespace-pre-line">{iv.note}</p>}
+      {iv.note && <p className="bg-muted-surface/50 text-foreground rounded-lg p-3 whitespace-pre-line">{iv.note}</p>}
     </div>
   )
 }
