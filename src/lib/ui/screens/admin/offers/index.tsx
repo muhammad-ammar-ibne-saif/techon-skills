@@ -285,7 +285,7 @@ export const AdminOffersScreen = () => {
           ) : (
             <div className="overflow-x-auto rounded-2xl border">
               <table className="w-full text-left text-sm">
-                <thead className="bg-muted/40 border-b">
+                <thead className="bg-muted-surface/40 border-b">
                   <tr>
                     <th className="p-3 font-semibold">Code</th>
                     <th className="p-3 font-semibold">Discount</th>
@@ -353,7 +353,7 @@ export const AdminOffersScreen = () => {
           ) : (
             <div className="overflow-x-auto rounded-2xl border">
               <table className="w-full text-left text-sm">
-                <thead className="bg-muted/40 border-b">
+                <thead className="bg-muted-surface/40 border-b">
                   <tr>
                     <th className="p-3 font-semibold">Friend</th>
                     <th className="p-3 font-semibold">Referred by</th>

@@ -112,7 +112,7 @@ function CandidateCard({
   return (
     <div className="bg-card flex flex-col rounded-xl border p-4">
       <div className="flex items-start gap-3">
-        <div className="bg-muted size-12 shrink-0 overflow-hidden rounded-full">
+        <div className="bg-muted-surface size-12 shrink-0 overflow-hidden rounded-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatar && <img src={avatar} alt="" className="size-full object-cover" />}
         </div>

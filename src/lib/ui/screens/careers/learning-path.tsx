@@ -246,7 +246,7 @@ export function LearningPathScreen() {
             </span>
             <span className="text-muted-foreground">{percent}%</span>
           </div>
-          <div className="bg-muted mt-1 h-2 overflow-hidden rounded-full">
+          <div className="bg-muted-surface mt-1 h-2 overflow-hidden rounded-full">
             <div className="h-full rounded-full bg-(--site-accent-fill)" style={{ width: `${percent}%` }} />
           </div>
         </div>
@@ -285,7 +285,7 @@ function SkillSuggestions({ title, have, onAdd }: { title: string; have: string[
   const lower = new Set(have.map((h) => h.toLowerCase()))
   const list = (data?.skillDemand ?? []).filter((d) => !lower.has(d.skill.toLowerCase()))
   return (
-    <div className="bg-muted/40 space-y-2 rounded-lg p-3">
+    <div className="bg-muted-surface/40 space-y-2 rounded-lg p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm">What jobs with a title like this ask for</p>
         <Button size="sm" variant="outline" disabled={!title.trim() || loading} onClick={() => void load({ variables: { title: title.trim() } })}>
@@ -300,7 +300,7 @@ function SkillSuggestions({ title, have, onAdd }: { title: string; have: string[
                 key={d.skill}
                 type="button"
                 onClick={() => onAdd(d.skill)}
-                className="hover:bg-muted inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs"
+                className="hover:bg-muted-surface inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs"
               >
                 <PlusIcon className="size-3" /> {d.skill} <span className="text-muted-foreground">{d.jobs}</span>
               </button>
@@ -385,16 +385,16 @@ function PathFormBody({ path, onDone }: { path: CareerPath | null; onDone: () =>
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground w-5 text-xs">{i + 1}</span>
               <span className="flex-1 text-sm font-medium">{s.skill}</span>
-              <button type="button" aria-label="Move up" className="hover:bg-muted rounded p-1" onClick={() => moveStep(i, -1)}>
+              <button type="button" aria-label="Move up" className="hover:bg-muted-surface rounded p-1" onClick={() => moveStep(i, -1)}>
                 <ArrowUpIcon className="size-4" />
               </button>
-              <button type="button" aria-label="Move down" className="hover:bg-muted rounded p-1" onClick={() => moveStep(i, 1)}>
+              <button type="button" aria-label="Move down" className="hover:bg-muted-surface rounded p-1" onClick={() => moveStep(i, 1)}>
                 <ArrowDownIcon className="size-4" />
               </button>
               <button
                 type="button"
                 aria-label={`Remove ${s.skill}`}
-                className="hover:bg-muted rounded p-1"
+                className="hover:bg-muted-surface rounded p-1"
                 onClick={() => setForm((f) => ({ ...f, steps: f.steps.filter((_, j) => j !== i) }))}
               >
                 <Trash2Icon className="size-4" />

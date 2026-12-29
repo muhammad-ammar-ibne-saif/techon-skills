@@ -58,7 +58,7 @@ export function ImageSlider({ images, alt, className }: { images: string[]; alt:
   if (!images.length) return null
   return (
     <div
-      className={cn("group/slider bg-muted relative overflow-hidden", className)}
+      className={cn("group/slider bg-muted-surface relative overflow-hidden", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

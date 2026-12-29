@@ -84,7 +84,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="hover:bg-muted/60 -mr-2 rounded-md p-2 lg:hidden"
+            className="hover:bg-muted-surface/60 -mr-2 rounded-md p-2 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}

@@ -211,7 +211,7 @@ export function TwoFactorCard() {
         {stage.name === "codes" && (
           <div className="space-y-3">
             <p className="text-sm font-medium">Save these recovery codes somewhere safe. Each works once, and they won&apos;t be shown again.</p>
-            <ul className="bg-muted/50 grid grid-cols-2 gap-1 rounded-xl p-3 font-mono text-sm">
+            <ul className="bg-muted-surface/50 grid grid-cols-2 gap-1 rounded-xl p-3 font-mono text-sm">
               {stage.codes.map((c) => (
                 <li key={c}>{c}</li>
               ))}

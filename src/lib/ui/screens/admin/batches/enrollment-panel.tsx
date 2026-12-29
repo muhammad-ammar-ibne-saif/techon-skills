@@ -61,7 +61,7 @@ export function BatchEnrollmentPanel({ batch, onSaved }: { batch: EnrollmentBatc
   }
 
   return (
-    <div className="bg-muted/30 space-y-3 px-3 py-3 text-sm">
+    <div className="bg-muted-surface/30 space-y-3 px-3 py-3 text-sm">
       <div className="grid grid-cols-2 gap-2">
         <label className="space-y-1">
           <span className="text-muted-foreground text-xs">Start date</span>

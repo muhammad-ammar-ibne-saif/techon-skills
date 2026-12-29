@@ -98,13 +98,13 @@ const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
 const PROJECT_STATUS_CLASS: Record<ProjectStatus, string> = {
   PENDING: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   OPEN: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  CLOSED: "bg-muted text-muted-foreground",
+  CLOSED: "bg-muted-surface text-muted-foreground",
   REJECTED: "bg-rose-500/15 text-rose-700 dark:text-rose-400",
 }
 const SUBMISSION_LABEL: Record<SubmissionStatus, string> = { SUBMITTED: "Handed in", REVIEWED: "Reviewed", STANDOUT: "Standout" }
 const SUBMISSION_CLASS: Record<SubmissionStatus, string> = {
   SUBMITTED: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  REVIEWED: "bg-muted text-muted-foreground",
+  REVIEWED: "bg-muted-surface text-muted-foreground",
   STANDOUT: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
 }
 
@@ -258,7 +258,7 @@ function SubmissionReview({ sub, onInvite }: { sub: Submission; onInvite?: (sub:
   return (
     <div className="rounded-xl border p-4">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="bg-muted size-9 shrink-0 overflow-hidden rounded-full">
+        <div className="bg-muted-surface size-9 shrink-0 overflow-hidden rounded-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatar && <img src={avatar} alt="" className="size-full object-cover" />}
         </div>
@@ -270,7 +270,7 @@ function SubmissionReview({ sub, onInvite }: { sub: Submission; onInvite?: (sub:
       </div>
       <div className="mt-3 space-y-2">
         <ExternalLinks s={sub} />
-        {sub.note && <p className="bg-muted/50 rounded-lg p-3 text-sm whitespace-pre-line">{sub.note}</p>}
+        {sub.note && <p className="bg-muted-surface/50 rounded-lg p-3 text-sm whitespace-pre-line">{sub.note}</p>}
         {s?.portfolioSlug && (
           <Link href={portfolioPath(s.portfolioSlug)} target="_blank" className="inline-flex items-center gap-1 text-sm font-medium">
             <ExternalLinkIcon className="size-4" /> Portfolio
@@ -637,7 +637,7 @@ export function StudentProjectScreen({ id }: { id: string }) {
           </p>
         )}
         {reviewed && sub.feedback && (
-          <div className="bg-muted/50 rounded-lg p-3 text-sm">
+          <div className="bg-muted-surface/50 rounded-lg p-3 text-sm">
             <p className="font-medium">Feedback from {p.companyName}</p>
             <p className="mt-1 whitespace-pre-line">{sub.feedback}</p>
           </div>

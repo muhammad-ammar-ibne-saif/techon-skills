@@ -155,7 +155,7 @@ function PipelineCard({
     >
       <div className="flex items-start gap-2">
         <GripVerticalIcon className="text-muted-foreground mt-0.5 size-4 shrink-0" aria-hidden />
-        <div className="bg-muted size-8 shrink-0 overflow-hidden rounded-full">
+        <div className="bg-muted-surface size-8 shrink-0 overflow-hidden rounded-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatar && <img src={avatar} alt="" className="size-full object-cover" />}
         </div>
@@ -312,7 +312,7 @@ function Board() {
                   onDrop(col, e.dataTransfer.getData("text/plain"))
                 }}
                 className={cn(
-                  "bg-muted/40 flex w-64 shrink-0 flex-col rounded-xl border p-2 transition-colors",
+                  "bg-muted-surface/40 flex w-64 shrink-0 flex-col rounded-xl border p-2 transition-colors",
                   overColumn === col.key && "border-(--site-accent) bg-(--site-accent)/5"
                 )}
               >

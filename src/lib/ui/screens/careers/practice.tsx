@@ -55,7 +55,7 @@ export function InterviewPracticeScreen({ id }: { id: string }) {
           {p.averageScore != null && ` · average ${p.averageScore.toFixed(1)} / 5`}
         </p>
       </div>
-      <div className="bg-muted/40 rounded-xl p-4 text-sm">
+      <div className="bg-muted-surface/40 rounded-xl p-4 text-sm">
         Answer out loud first, then write it down the way you said it. Use real examples from your projects: what you built, how, and
         what you learned.
         {p.aiAvailable ? (
@@ -125,7 +125,7 @@ function QuestionCard({ practiceId, index, q }: { practiceId: string; index: num
         </div>
       ) : (
         <div className="mt-3 space-y-3">
-          <p className="bg-muted/50 rounded-lg p-3 text-sm whitespace-pre-line">{q.answer}</p>
+          <p className="bg-muted-surface/50 rounded-lg p-3 text-sm whitespace-pre-line">{q.answer}</p>
           {q.score != null && (
             <div className="space-y-2">
               <span className={cn("inline-block rounded-full px-2 py-0.5 text-xs font-medium", scoreClass(q.score))}>

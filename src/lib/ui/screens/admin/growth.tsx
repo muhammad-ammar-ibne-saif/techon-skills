@@ -60,7 +60,7 @@ function DateRange({ from, to, onChange }: { from: string; to: string; onChange:
         to <Input type="date" value={to} min={from} onChange={(e) => e.target.value && onChange({ from, to: e.target.value })} className="h-9 w-40" />
       </label>
       {[30, 90, 365].map((d) => (
-        <button key={d} type="button" className="hover:bg-muted rounded-md border px-2 py-1 text-xs" onClick={() => onChange(defaultRange(d))}>
+        <button key={d} type="button" className="hover:bg-muted-surface rounded-md border px-2 py-1 text-xs" onClick={() => onChange(defaultRange(d))}>
           {d === 365 ? "1 year" : `${d} days`}
         </button>
       ))}
@@ -136,7 +136,7 @@ export function AdminFunnelScreen() {
             {r.stages.map((s, i) => (
               <div key={s.key} className="grid grid-cols-[8rem_1fr_auto] items-center gap-3 sm:grid-cols-[10rem_1fr_9rem]">
                 <p className="text-sm font-medium">{s.label}</p>
-                <div className="bg-muted h-8 overflow-hidden rounded-md">
+                <div className="bg-muted-surface h-8 overflow-hidden rounded-md">
                   <div
                     className="flex h-full items-center rounded-md bg-(--brand-primary) px-2 text-xs font-semibold text-white"
                     style={{ width: `${Math.max(2, (s.count / top) * 100)}%`, opacity: 1 - i * 0.1 }}
@@ -175,7 +175,7 @@ export function AdminFunnelScreen() {
             ) : (
               <div className="overflow-x-auto rounded-xl border">
                 <table className="w-full min-w-[560px] text-left text-sm">
-                  <thead className="bg-muted/40 border-b">
+                  <thead className="bg-muted-surface/40 border-b">
                     <tr>
                       <th className="p-3 font-medium">Course</th>
                       <th className="p-3 font-medium">Forms</th>
@@ -264,7 +264,7 @@ function ModuleCard({ m }: { m: ModuleStat }) {
           {[5, 4, 3, 2, 1].map((star) => (
             <div key={star} className="flex items-center gap-2 text-xs">
               <span className="text-muted-foreground w-3">{star}</span>
-              <div className="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
+              <div className="bg-muted-surface h-1.5 flex-1 overflow-hidden rounded-full">
                 <div
                   className={cn("h-full rounded-full", star <= 2 ? "bg-rose-500" : star === 3 ? "bg-amber-500" : "bg-emerald-500")}
                   style={{ width: `${(m.distribution[star - 1] / most) * 100}%` }}
@@ -283,7 +283,7 @@ function ModuleCard({ m }: { m: ModuleStat }) {
           {open && (
             <ul className="mt-2 space-y-2">
               {m.comments.map((c, i) => (
-                <li key={i} className="bg-muted/40 rounded-lg p-2 text-sm">
+                <li key={i} className="bg-muted-surface/40 rounded-lg p-2 text-sm">
                   <span className="text-muted-foreground mr-2 text-xs">{c.rating}★</span>
                   {c.comment}
                 </li>
@@ -376,7 +376,7 @@ function SkillBar({ s }: { s: SkillStat }) {
   return (
     <div className="grid grid-cols-[minmax(6rem,10rem)_1fr_auto] items-center gap-3 text-sm">
       <span className="truncate font-medium">{s.skill}</span>
-      <div className="bg-muted h-2 overflow-hidden rounded-full">
+      <div className="bg-muted-surface h-2 overflow-hidden rounded-full">
         <div
           className={cn("h-full rounded-full", s.average < 2.5 ? "bg-rose-500" : s.average < 3.5 ? "bg-amber-500" : "bg-emerald-500")}
           style={{ width: `${(s.average / 5) * 100}%` }}

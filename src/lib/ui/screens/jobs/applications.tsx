@@ -37,7 +37,7 @@ function ApplicationRow({ app, showJob, onSchedule }: { app: Application; showJo
   return (
     <div className="bg-card rounded-xl border p-4">
       <div className="flex flex-wrap items-start gap-4">
-        <div className="bg-muted size-11 shrink-0 overflow-hidden rounded-full">
+        <div className="bg-muted-surface size-11 shrink-0 overflow-hidden rounded-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {avatar && <img src={avatar} alt="" className="size-full object-cover" />}
         </div>
@@ -79,7 +79,7 @@ function ApplicationRow({ app, showJob, onSchedule }: { app: Application; showJo
           ))}
         </select>
       </div>
-      {app.coverNote && <p className="bg-muted/50 mt-3 whitespace-pre-line rounded-lg p-3 text-sm">{app.coverNote}</p>}
+      {app.coverNote && <p className="bg-muted-surface/50 mt-3 whitespace-pre-line rounded-lg p-3 text-sm">{app.coverNote}</p>}
       <div className="mt-3 flex flex-wrap gap-3 text-sm">
         {s?.portfolioSlug ? (
           <Link href={portfolioPath(s.portfolioSlug)} target="_blank" className="inline-flex items-center gap-1 font-medium text-(--site-accent)">

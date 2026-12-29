@@ -106,7 +106,7 @@ export function TailoredCvChoice({
 
   return (
     <div className="space-y-3">
-      <div className="bg-muted/40 space-y-3 rounded-lg border p-3">
+      <div className="bg-muted-surface/40 space-y-3 rounded-lg border p-3">
         {loading && !resume ? (
           <p className="text-muted-foreground flex items-center gap-2 text-xs">
             <Loader2Icon className="size-3.5 animate-spin" /> Making a CV for this job from your portfolio…

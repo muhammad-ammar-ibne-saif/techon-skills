@@ -67,8 +67,8 @@ const todayInPakistan = () => new Date().toLocaleDateString("en-CA", { timeZone:
 
 function statusOf(item: { isActive: boolean; startsAt: string | null; endsAt: string | null }) {
   const today = todayInPakistan()
-  if (!item.isActive) return { label: "Off", className: "bg-muted text-muted-foreground" }
-  if (item.endsAt && item.endsAt < today) return { label: "Ended", className: "bg-muted text-muted-foreground" }
+  if (!item.isActive) return { label: "Off", className: "bg-muted-surface text-muted-foreground" }
+  if (item.endsAt && item.endsAt < today) return { label: "Ended", className: "bg-muted-surface text-muted-foreground" }
   if (item.startsAt && item.startsAt > today) return { label: `Starts ${item.startsAt}`, className: "bg-sky-500/15 text-sky-700 dark:text-sky-400" }
   return { label: "Live", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" }
 }
@@ -241,7 +241,7 @@ function PopupEditor({ initial, editingId, onDone }: { initial: PopupForm; editi
                 type="button"
                 disabled={uploading}
                 onClick={() => fileInput.current?.click()}
-                className="text-muted-foreground hover:bg-muted/50 flex aspect-video w-36 flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-xs"
+                className="text-muted-foreground hover:bg-muted-surface/50 flex aspect-video w-36 flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-xs"
               >
                 {uploading ? <Loader2Icon className="size-5 animate-spin" /> : <ImagePlusIcon className="size-5" />}
                 {uploading ? "Uploading…" : "Add images"}
@@ -373,7 +373,7 @@ function PopupSection() {
                 {p.images[0] ? (
                   <img src={p.images[0]} alt="" className="aspect-video w-20 rounded object-cover" />
                 ) : (
-                  <div className="bg-muted aspect-video w-20 rounded" />
+                  <div className="bg-muted-surface aspect-video w-20 rounded" />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -734,7 +734,7 @@ function DealsSection() {
                     <ArrowDownIcon className="size-3.5" />
                   </Button>
                 </div>
-                {d.image ? <img src={d.image} alt="" className="aspect-video w-20 rounded object-cover" /> : <div className="bg-muted aspect-video w-20 rounded" />}
+                {d.image ? <img src={d.image} alt="" className="aspect-video w-20 rounded object-cover" /> : <div className="bg-muted-surface aspect-video w-20 rounded" />}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="truncate font-medium">{d.title}</span>

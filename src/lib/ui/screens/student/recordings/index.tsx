@@ -35,7 +35,7 @@ export function watchedPercent(progress: RecordingProgress | null | undefined, d
 export function WatchedBar({ percent }: { percent: number | null }) {
   if (percent == null || percent <= 0) return null
   return (
-    <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full" aria-label={`${percent}% watched`}>
+    <div className="bg-muted-surface h-1.5 w-full overflow-hidden rounded-full" aria-label={`${percent}% watched`}>
       <div className="h-full rounded-full bg-(--brand-primary)" style={{ width: `${percent}%` }} />
     </div>
   )
