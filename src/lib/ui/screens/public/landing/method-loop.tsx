@@ -115,8 +115,7 @@ export function MethodSection() {
 
   const step = count % 4
   const round = Math.floor(count / 4)
-  const lapIndex = round % LAPS.length
-  const lap = LAPS[lapIndex]!
+  const lap = LAPS[round % LAPS.length]!
   const distance = round * 100 + STOPS[step]!.at
   // The bright part of the track covers the way from the previous stop.
   const trail = step === 0 ? 100 - STOPS[3]!.at : STOPS[step]!.at - STOPS[step - 1]!.at
@@ -197,27 +196,6 @@ export function MethodSection() {
               <span className="mt-1 max-w-56 text-sm leading-relaxed">{s.text}</span>
             </button>
           ))}
-        </div>
-
-        <div className="mt-6 flex justify-center">
-          <ol className="flex items-center gap-3" aria-label="Example marks, one per time round">
-            {LAPS.map((l, i) => {
-              const earned = i < lapIndex || (i === lapIndex && step === 3)
-              return (
-                <li key={l.mark} className="flex items-center gap-3">
-                  {i > 0 && <span className="border-border w-6 border-t-2" aria-hidden />}
-                  <span
-                    className={cn(
-                      "flex size-11 items-center justify-center rounded-full border-2 text-sm font-semibold tabular-nums transition-colors duration-300",
-                      earned ? "border-transparent bg-(--site-accent-fill) text-white" : "border-border text-muted-foreground"
-                    )}
-                  >
-                    {l.mark}
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
         </div>
       </div>
     </section>
